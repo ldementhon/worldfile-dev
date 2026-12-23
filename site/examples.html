@@ -181,14 +181,14 @@
       <div class="section-head">
         <div>
           <h2>Contributing to a world</h2>
-          <p>Read the current <a href="specification.html#discovery">worldfile.json</a>. Choose an <a href="specification.html#assets">asset ID</a> and check the camera, art direction and content policy. Work in Blender or Blockbench, or give the public manifest and references to a coding agent or web chat for a Python script you can inspect and run.</p>
+          <p>Start by reading the world’s <a href="specification.html#discovery">worldfile.json</a>, picking an <a href="specification.html#assets">asset ID</a>, and checking the camera projection, art direction, and content policy. You can model directly in Blender or Blockbench, or hand the manifest and reference images to a coding agent to generate a Python export script you can inspect and run locally.</p>
         </div>
       </div>
       <div class="paths">
         <div>
           <h3>Adapt a character you already have</h3>
-          <p>Keep the traits that make a character recognizable at a distance. For our courier, those are the orange coat, pointed ears, white-tipped tail and cobalt scarf with its gold clasp.</p>
-          <p>Start from a sketch, <a href="examples/fox-sheet.webp">character sheet</a> or base GLB. To move the <a href="#fixtures">cel fox</a> into <a href="#ps1-surreal">Hex Bump</a>, rebuild the 4,478-triangle mesh within the 2,000-triangle cap. Paint the outlines and scarf folds onto a 128 × 128 map. Keep the walk loop in place.</p>
+          <p>Keep the details that make a character recognizable at a glance. For our fox, that’s the orange coat, pointed ears, white-tipped tail, and blue scarf.</p>
+          <p>You can start from a sketch, a <a href="examples/fox-sheet.webp">character sheet</a>, or an existing GLB. To bring the <a href="#fixtures">cel fox</a> (4,478 triangles) into <a href="#ps1-surreal">Hex Bump</a>, you’d rebuild the mesh under its 2,000-triangle cap, paint the outlines and scarf details onto a 128 × 128 texture, and keep the walk loop in place.</p>
           <a class="with-icon" href="examples/prompt.txt" target="_blank" rel="noopener">Annotated agent prompt <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
         <div>
@@ -197,15 +197,15 @@
             <img src="examples/lantern.webp" width="728" height="854" loading="lazy" alt="A wood and brass path lantern with a green tiled roof and amber glass">
             <figcaption>Path lantern<br>1.14&nbsp;m tall</figcaption>
           </figure>
-          <p>In <a href="#garden-furniture">Mosswood Village</a>, a path lantern and a hand lamp are both props. Choose <code>garden_furniture</code> for the path. The 1,500-triangle budget leaves room for a curved handle and a tiled roof that reads from above. Paint the glass and wood on a single 256&nbsp;px map.</p>
-          <p>The <a href="#fixtures">sample lantern</a> uses 1,328 triangles. For <code>handheld</code>, rebuild it with at most 500 triangles, use a 128&nbsp;px map, keep it within 0.5&nbsp;m and move the origin to the grip.</p>
+          <p>In <a href="#garden-furniture">Mosswood Village</a>, a path lantern and a hand lamp are both props with different limits. Using <code>garden_furniture</code> gives you 1,500 triangles and a 256&nbsp;px texture, which is plenty for a curved handle and a tiled roof that still reads from an isometric camera.</p>
+          <p>The <a href="#fixtures">sample lantern</a> comes in at 1,328 triangles. To use it under <code>handheld</code> instead, you’d rebuild it under 500 triangles with a 128&nbsp;px map, scale it under 0.5&nbsp;m, and put the origin at the grip.</p>
         </div>
       </div>
       <h3>Check the export</h3>
       <ol class="checks">
-        <li><strong>Export a self-contained GLB.</strong> Embed every texture. Check the <a href="specification.html#coordinates">axes, bounds and placement</a>, then view the silhouette from <code>world.projection</code>. Preview any <a href="specification.html#animations">supported clips</a> using their exact names.</li>
-        <li><strong>Validate against the chosen asset.</strong> Check locally with the manifest. If the world publishes <code>endpoints.validate</code>, send the same file there with the <a href="specification.html#assets">asset ID</a>. Fix the source and re-export until <code>valid</code> is true. Read warnings even on HTTP 200.</li>
-        <li><strong>Share on your terms.</strong> For a static world, deliver the file through the community’s usual channel. If you choose to <a href="specification.html#uploads">upload</a>, send the validated bytes with <code>asset_name</code> and <code>built_with</code>. Leave <code>allow_download</code> false unless you want to share the model. Keep private claims out of prompts, files and logs.</li>
+        <li><strong>Export a self-contained GLB.</strong> Embed all textures, check the <a href="specification.html#coordinates">axes, bounds, and placement</a>, and preview the silhouette from <code>world.projection</code> along with any <a href="specification.html#animations">supported clips</a>.</li>
+        <li><strong>Validate against the chosen asset.</strong> Check locally against the manifest, or POST the file to <code>endpoints.validate</code> with the <a href="specification.html#assets">asset ID</a> if the world hosts one. Fix any errors and re-export until <code>valid</code> comes back true (and still check warnings on HTTP 200).</li>
+        <li><strong>Submit or hand it off.</strong> For a static world, send the file through whatever channel the community uses. If you <a href="specification.html#uploads">upload</a> to an endpoint, send the same validated bytes with <code>asset_name</code> and <code>built_with</code>, leave <code>allow_download</code> false unless you want others downloading it, and keep private session claims out of prompts and logs.</li>
       </ol>
     </section>
 
@@ -293,7 +293,7 @@
         <section id="quirks" class="topic">
           <h3>Quirk ritual</h3>
           <div>
-            <p>Some rooms include <code>quirk_ritual</code>, an ordered list of creative instructions. For the <a href="#ps1-surreal">PS1 example</a>, list 6–10 concept-specific quirks. Pair each with a face that varies at least two features, or a distinct pose for faceless characters. Preserve requested traits.</p>
+            <p>LLMs tend to converge on the same generic design for a given prompt, so some Prance Party rooms include a <code>quirk_ritual</code> that makes the agent brainstorm variations and roll randomly before modeling. In the <a href="#ps1-surreal">PS1 example</a>, the agent lists 6–10 concept-specific quirks and pairs each with a distinct face (varying at least two features, or a distinct pose for faceless characters) while keeping requested traits.</p>
             <p>Lock the pairs first. Draw one or two distinct, one-based indices with a cryptographically secure random number generator. Keep the order and avoid rerolls. Use the first pair in full and only the second quirk. Report the draw, face and quirks to the creator and in <code>prompt_summary</code>.</p>
             <div class="codebox">
               <div class="toolbar">
@@ -395,7 +395,7 @@
                   <button type="button" class="copy" data-copy="upload-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy curl</span></button>
                 </div>
                 <pre><code id="upload-code">test -n "$CLAIM" &amp;&amp; curl -sS \
-  -F 'file=@./fox.glb' -F 'asset_name=Fox courier' \
+  -F 'file=@./fox.glb' -F 'asset_name=Fox' \
   "https://prance.party/api/upload?world=default&amp;asset=avatar&amp;claim=$CLAIM"</code></pre>
               </div>
             </li>

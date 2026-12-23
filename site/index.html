@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Worldfile · Tell creation tools what your world can display.</title>
-  <meta name="description" content="An experimental v0.1 convention for avatars, props and structures. Publish art direction, placement rules and GLB budgets in one worldfile.json for coding agents and 3D tools.">
+  <title>Worldfile · Tell agents what fits in your 3D world.</title>
+  <meta name="description" content="An experimental v0.1 spec for 3D avatars, props, and structures. Publish art direction, placement rules, and GLB budgets in one worldfile.json so coding agents and 3D tools can build assets that fit.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://worldfile.dev/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Worldfile">
-  <meta property="og:title" content="Worldfile · Tell creation tools what your world can display.">
-  <meta property="og:description" content="An experimental v0.1 convention for avatars, props and structures. Publish art direction, placement rules and GLB budgets in one worldfile.json for coding agents and 3D tools.">
+  <meta property="og:title" content="Worldfile · Tell agents what fits in your 3D world.">
+  <meta property="og:description" content="An experimental v0.1 spec for 3D avatars, props, and structures. Publish art direction, placement rules, and GLB budgets in one worldfile.json so coding agents and 3D tools can build assets that fit.">
   <meta property="og:url" content="https://worldfile.dev/">
   <meta property="og:image" content="https://worldfile.dev/og.png">
   <meta property="og:image:width" content="1200">
@@ -58,8 +58,8 @@
     <div class="wrap">
       <section class="hero" aria-labelledby="headline">
         <div class="intro">
-          <h1 id="headline">Tell creation tools<br> what your world<br> can display.</h1>
-          <p>Worldfile is an experimental v0.1 convention for 3D avatars, props and structures. A world publishes its art direction, placement rules and budgets in one <code>worldfile.json</code>, so coding agents and 3D tools can build or restyle a <code>.glb</code> to fit in&nbsp;minutes.</p>
+          <h1 id="headline">Tell agents<br> what fits in<br> your 3D world.</h1>
+          <p>Worldfile is an experimental v0.1 spec for 3D avatars, props, and structures. A world publishes its art direction, placement rules, and budgets in one <code>worldfile.json</code> so coding agents (or human artists) can build or restyle a <code>.glb</code> to&nbsp;fit.</p>
           <div class="actions">
             <a class="primary" href="specification.html">Read the v0.1 spec</a>
             <a class="with-icon secondary" href="https://prance.party" target="_blank" rel="noopener">Try Prance Party <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
@@ -103,7 +103,7 @@
         <div class="section-head">
           <div>
             <h2 id="showcase-title">One character, many worlds</h2>
-            <p>The same fox adapted across five different world styles, each exported as a valid <code>.glb</code>.</p>
+            <p>The same fox rebuilt for five different worlds, each a working <code>.glb</code>.</p>
           </div>
           <button class="toggle secondary" type="button" hidden>
             <svg class="icon" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span>
@@ -112,7 +112,7 @@
         <figure>
           <div class="crossing">
             <div class="lineup">
-              <img src="fox-worlds-strip.webp" width="2600" height="580" alt="The orange courier in five styles, each with a cobalt scarf, cream cheeks and a white-tipped tail.">
+              <img src="fox-worlds-strip.webp" width="2600" height="580" alt="The orange fox in five styles, each with a blue scarf, cream cheeks and a white-tipped tail.">
             </div>
             <div class="stage" hidden>
               <div class="terrain"></div>
@@ -159,15 +159,15 @@
         <div id="why" class="why">
           <div>
             <h2>Why Worldfile now?</h2>
-            <p>Frontier LLMs recently got surprisingly good at building textured, rigged 3D models from scratch. That makes an old idea feel worth poking at again: small, independent 3D worlds hosted around the web, where anyone can bring their own avatar or contribute props without breaking the art style or frame rate.</p>
-            <p>If your coding agent is going to build or restyle a <code>.glb</code> for someone else’s world, that world needs a way to publish its rules. Putting the art direction and hard limits in one JSON file lets the same document guide the model and drive a deterministic validator, so a small world does not need to build a custom editor.</p>
-            <p>This is an early experiment, and real-time generative world models may make <code>.glb</code> pipelines look quaint in a few years. <a class="with-icon" href="why.html">Read the full note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+            <p>Recent LLMs got surprisingly good at building textured, rigged 3D models from scratch. That makes an old idea worth poking at again: small, independent 3D worlds around the web where people can bring their own avatars or contribute props without breaking the art style or frame rate.</p>
+            <p>If a coding agent is going to build or restyle a <code>.glb</code> for someone else’s world, that world needs a way to publish its rules. Putting the art direction and hard limits in one JSON file makes it easy to feed the same file to both the model and your server’s validator.</p>
+            <p>This is an early experiment, and real-time generative world models might eventually make passing around <code>.glb</code> files pointless. <a class="with-icon" href="why.html">Read the full note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
           </div>
           <table>
             <caption class="sr">How Worldfile works alongside agent skills and MCP</caption>
             <thead><tr><th>Convention</th><th>Where it lives</th><th>What it does</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><a href="https://agentskills.io/specification">SKILL.md</a></th><td>Creator’s agent</td><td>Teaches general modeling craft and workflows.</td></tr>
+              <tr><th scope="row"><a href="https://agentskills.io/specification">SKILL.md</a></th><td>Creator’s agent</td><td>General modeling instructions and workflows.</td></tr>
               <tr><th scope="row"><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP</a></th><td>Client and tool server</td><td>Connects an agent to tools over a transport such as HTTP.</td></tr>
               <tr><th scope="row"><code>worldfile.json</code></th><td><strong>Destination server</strong></td><td>Describes the assets a world accepts. Any tool can read the file with a GET.</td></tr>
             </tbody>

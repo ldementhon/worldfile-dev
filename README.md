@@ -1,6 +1,6 @@
 # Worldfile
 
-**Tell creation tools what your world can display.**
+**Tell agents what fits in your 3D world.**
 
 Worldfile is an experimental v0.1 convention for contributing 3D assets to games and shared worlds. A path lantern and a handheld lamp can share an art style and need very different limits. One public JSON file tells artists, modeling scripts and coding agents which rules to use for each.
 
