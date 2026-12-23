@@ -293,8 +293,8 @@
         <section id="quirks" class="topic">
           <h3>Quirk ritual</h3>
           <div>
-            <p>LLMs tend to converge on the same generic design for a given prompt, so some Prance Party rooms include a <code>quirk_ritual</code> that makes the agent brainstorm variations and roll randomly before modeling. In the <a href="#ps1-surreal">PS1 example</a>, the agent lists 6–10 concept-specific quirks and pairs each with a distinct face (varying at least two features, or a distinct pose for faceless characters) while keeping requested traits.</p>
-            <p>Lock the pairs first. Draw one or two distinct, one-based indices with a cryptographically secure random number generator. Keep the order and avoid rerolls. Use the first pair in full and only the second quirk. Report the draw, face and quirks to the creator and in <code>prompt_summary</code>.</p>
+            <p><code>quirk_ritual</code> is a somewhat questionable workaround to get more variety out of LLM-generated models. If two people give a slightly vague prompt (or the same Prance Party daily runway prompt) to the same model, there’s a good chance their outputs end up looking pretty similar, and the host has no way to turn up the model’s temperature on its end.</p>
+            <p>To push against that, some Prance Party rooms ask the agent to brainstorm variations first and roll randomly before modeling. In the <a href="#ps1-surreal">PS1 example</a>, it lists 6–10 concept-specific quirks paired with distinct faces (or poses for faceless characters), locks the list, and draws one or two indices from a real RNG without rerolling. It then builds with the first pair in full plus the second quirk, and reports the draw in <code>prompt_summary</code>.</p>
             <div class="codebox">
               <div class="toolbar">
                 <span class="file">GET /api/roll</span>
