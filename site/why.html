@@ -61,7 +61,7 @@
 
       <p>The latest Astra and Claude models are surprisingly good at making 3D models. I was shocked at just how good, especially after spending many hours playing with image-to-3D models like <a href="https://microsoft.github.io/TRELLIS/">Trellis</a> just a couple months ago. They’re also much easier to iterate on, so with a bit of back and forth, you can get some pretty decent-looking textured, rigged, and animated models.</p>
 
-      <p>This got me thinking about things like:</p>
+      <p>This got me thinking things like:</p>
       <ul class="checks">
         <li>Now generating content for the metaverse will be super accessible!</li>
         <li>Wait, is there a compelling reason to join a metaverse?</li>
@@ -108,7 +108,7 @@
       <p>There’s also room to describe what the world actually looks like. You can list specific palette hex codes, lighting, shading, and target texel density under <code>world.style</code>, or just write a couple of plain sentences in <code>world.aesthetic_guidance</code> about the vibe you’re going for.</p>
 
       <h2>Why JSON instead of a Markdown file?</h2>
-      <p>Honestly, a templated Markdown file would probably work fine. JSON is just a little easier to parse and give a predictable structure, so your game’s validator and someone else’s agent can both read hard limits like <code>max_triangles</code> out of the same file while keeping free-text notes in <code>aesthetic_guidance</code>.</p>
+      <p>A templated Markdown file would probably work fine. JSON is just a little easier to parse and give a predictable structure, so your game’s validator and someone else’s agent can both read hard limits like <code>max_triangles</code> out of the same file while keeping free-text notes in <code>aesthetic_guidance</code>.</p>
 
       <h2>What about prompt injection?</h2>
       <p>Yes, this is an issue. Using JSON helps a little since a client can validate the file against the <a href="schema/v0.1.json">schema</a>, drop unknown <code>extensions</code>, and put character limits on the free-text fields before handing anything to an LLM. Running the export script in a sandbox and previewing the model before uploading helps too.</p>
@@ -125,7 +125,7 @@
 
       <p>Both the validation and upload endpoints are optional in the spec (though uploads require a validator). For something like <a href="examples/static-only.worldfile.json">a static village accepting props via pull request</a>, hosting the single JSON file is enough.</p>
 
-      <p>I do wonder how long something like this would even make sense, though. Maybe in a couple years real-time generative world models are good enough that everything gets rendered on the fly and nobody ever needs to pass around a <code>.glb</code> file, or maybe the only thing that ever uses this is Prance Party. Either way, if you have any thoughts on this, please drop a comment on the Hacker News post.</p>
+      <p>I do wonder how long something like this could even make sense, though (if it ever does). Maybe in a couple years real-time generative world models are good enough that everything gets rendered on the fly and nobody ever needs to pass around a <code>.glb</code> file, or maybe the only thing that ever uses this is Prance Party. Either way, if you have any thoughts on this, please drop a comment on the Hacker News post.</p>
 
       <ol class="checks clips" aria-label="Clips from other universes">
         <li id="family-guy"><a href="https://www.youtube.com/watch?v=sv9UZHKg9o0">Family Guy</a> when they go to the Disney universe. <a href="#universes" aria-label="Back to the paragraph about other universes">↩</a></li>
