@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://worldfile.dev/</loc>
+    <image:image><image:loc>https://worldfile.dev/fox-worlds-strip.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://worldfile.dev/specification</loc></url>
+  <url>
+    <loc>https://worldfile.dev/examples</loc>
+    <image:image><image:loc>https://worldfile.dev/examples/fox-sheet.webp</image:loc></image:image>
+    <image:image><image:loc>https://worldfile.dev/examples/lantern.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://worldfile.dev/why</loc></url>
+  <url><loc>https://worldfile.dev/schema/v0.1.json</loc></url>
+  <url><loc>https://worldfile.dev/schema/party.prance.json</loc></url>
+  <url><loc>https://worldfile.dev/examples/open-plaza.worldfile.json</loc></url>
+  <url><loc>https://worldfile.dev/examples/ps1-surreal.worldfile.json</loc></url>
+  <url><loc>https://worldfile.dev/examples/static-only.worldfile.json</loc></url>
+  <url><loc>https://worldfile.dev/examples/daily-runway.worldfile.json</loc></url>
+  <url><loc>https://worldfile.dev/examples/prompt.txt</loc></url>
+  <url><loc>https://worldfile.dev/examples/fox.glb</loc></url>
+  <url><loc>https://worldfile.dev/examples/fox-cel.glb</loc></url>
+  <url><loc>https://worldfile.dev/examples/fox-toy.glb</loc></url>
+  <url><loc>https://worldfile.dev/examples/fox-heroic.glb</loc></url>
+  <url><loc>https://worldfile.dev/examples/fox-voxel.glb</loc></url>
+  <url><loc>https://worldfile.dev/examples/lantern.glb</loc></url>
+  <url><loc>https://worldfile.dev/llms.txt</loc></url>
+</urlset>

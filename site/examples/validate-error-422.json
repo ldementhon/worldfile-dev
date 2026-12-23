@@ -1,0 +1,44 @@
+{
+  "asset": "avatar",
+  "valid": false,
+  "errors": [
+    {
+      "code": "GROUNDING_OUT_OF_RANGE",
+      "actual": -0.42,
+      "limit": 0.05,
+      "message": "Lowest vertex minY is -0.42m (expected 0m ± 0.05m). Translate geometry +0.42m along +Y."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNSUPPORTED_CLIP_STRIPPED",
+      "count": 1,
+      "message": "Removed unrecognized clip 'Walk'. Rename to lowercase 'walk' to activate that animation."
+    }
+  ],
+  "stats": {
+    "bytes": 38652,
+    "triangles": 1534,
+    "vertices": 1074,
+    "meshes": 5,
+    "primitives": 5,
+    "nodes": 6,
+    "materials": 1,
+    "bones": 0,
+    "textures": 1,
+    "maxTextureDim": 64,
+    "texturePixels": 4096,
+    "clips": [],
+    "bounds": {
+      "widthX": 1.3608840107917786,
+      "heightY": 1.8326560258865356,
+      "depthZ": 1.290969967842102,
+      "minY": -0.42,
+      "centerX": 0.12809500098228455,
+      "centerZ": -0.05734598636627197
+    }
+  },
+  "ok": false,
+  "status": "rejected_validation",
+  "submissionId": "sub_2d486e3d-5a48-416a-9401-a4fa570082c9"
+}

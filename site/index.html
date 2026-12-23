@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worldfile · Tell creation tools what your world can display.</title>
+  <meta name="description" content="An experimental v0.1 convention for avatars, props and structures. Publish art direction, placement rules and GLB budgets in one worldfile.json for coding agents and 3D tools.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://worldfile.dev/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="text/plain" title="Worldfile for agents" href="llms.txt">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Worldfile">
+  <meta property="og:title" content="Worldfile · Tell creation tools what your world can display.">
+  <meta property="og:description" content="An experimental v0.1 convention for avatars, props and structures. Publish art direction, placement rules and GLB budgets in one worldfile.json for coding agents and 3D tools.">
+  <meta property="og:url" content="https://worldfile.dev/">
+  <meta property="og:image" content="https://worldfile.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A low-poly fox on a grassy island, measured against a Worldfile bounding box.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="app.js" defer></script>
+  <script src="showcase.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.73-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.37.79 1.08.79 2.18v3.17c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v8.5A1.5 1.5 0 0 0 4 15h1"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="scope" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/><rect x="7.5" y="7.5" width="9" height="9" rx="1"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="36" alt="">Worldfile</a>
+      <a class="version" href="specification.html">v0.1 draft</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="specification.html">Specification</a>
+        <a href="examples.html">Examples &amp; Reference</a>
+        <a href="why.html">Why</a>
+      </nav>
+      <a class="github" aria-label="View on GitHub" href="https://github.com/ldementhon/worldfile-dev" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">Tell creation tools<br> what your world<br> can display.</h1>
+          <p>Worldfile is an experimental v0.1 convention for 3D avatars, props and structures. A world publishes its art direction, placement rules and budgets in one <code>worldfile.json</code>, so coding agents and 3D tools can build or restyle a <code>.glb</code> to fit in&nbsp;minutes.</p>
+          <div class="actions">
+            <a class="primary" href="specification.html">Read the v0.1 spec</a>
+            <a class="with-icon secondary" href="https://prance.party" target="_blank" rel="noopener">Try Prance Party <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <figure class="model">
+          <div class="art">
+            <svg class="back-edges" viewBox="0 0 560 500" aria-hidden="true">
+              <path d="M166 319 264 264 431 300M264 264V16"/>
+            </svg>
+            <img src="fox.webp" width="1400" height="1250" alt="A fox with a blue scarf stands on a tiny floating island. Its resting height is 1.83 meters." fetchpriority="high">
+            <svg class="bounds" viewBox="0 0 560 500" aria-hidden="true">
+              <g class="box">
+                <path d="M166 71 264 16 431 52V300L334 355 166 319ZM166 71 334 107 431 52M334 107V355"/>
+              </g>
+              <g class="corners">
+                <rect x="162.5" y="67.5" width="7" height="7"/><rect x="260.5" y="12.5" width="7" height="7"/>
+                <rect x="427.5" y="48.5" width="7" height="7"/><rect x="330.5" y="103.5" width="7" height="7"/>
+                <rect x="162.5" y="315.5" width="7" height="7"/><rect x="427.5" y="296.5" width="7" height="7"/>
+                <rect x="330.5" y="351.5" width="7" height="7"/>
+              </g>
+              <g class="measure">
+                <path d="M444 52H526M444 300H526M516 52V154M516 198V300M512 59l4-7 4 7M512 293l4 7 4-7"/>
+                <text x="516" y="181" text-anchor="middle">1.83 m</text>
+              </g>
+              <g class="axes" transform="translate(74 104)">
+                <path d="M0-40V0l-29 16M0 0l39 9"/>
+                <circle r="3"/><circle cy="-40" r="2"/><circle cx="-29" cy="16" r="2"/><circle cx="39" cy="9" r="2"/>
+                <text x="-9" y="-50">+Y</text><text x="-49" y="33">+Z</text><text x="44" y="14">+X</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <span>1,534 triangles</span>
+            <button id="bounds-switch" aria-pressed="true" hidden><svg class="icon" aria-hidden="true"><use href="#scope"/></svg>Bounds</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="showcase" aria-labelledby="showcase-title">
+        <div class="section-head">
+          <div>
+            <h2 id="showcase-title">One character, many worlds</h2>
+            <p>The same fox adapted across five different world styles, each exported as a valid <code>.glb</code>.</p>
+          </div>
+          <button class="toggle secondary" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span>
+          </button>
+        </div>
+        <figure>
+          <div class="crossing">
+            <div class="lineup">
+              <img src="fox-worlds-strip.webp" width="2600" height="580" alt="The orange courier in five styles, each with a cobalt scarf, cream cheeks and a white-tipped tail.">
+            </div>
+            <div class="stage" hidden>
+              <div class="terrain"></div>
+              <canvas role="img" aria-label="The fox runs through four portals, changing from faceted 3D to cel ink, plastic toy, action and voxel styles, then loops."></canvas>
+              <div class="seam"></div>
+            </div>
+          </div>
+          <figcaption>
+            <div class="styles" role="group" aria-label="Fox models">
+              <button type="button" data-model="examples/fox.glb" data-texture="64 × 64 px" aria-controls="fox-info" aria-expanded="false" disabled>Faceted<span> 3D</span><small>1,534 tris</small></button>
+              <button type="button" data-model="examples/fox-cel.glb" data-texture="512 × 512 px · Unlit" aria-controls="fox-info" aria-expanded="false" disabled>Cel ink<small>4,478 tris</small></button>
+              <button type="button" data-model="examples/fox-toy.glb" data-texture="256 × 256 px · Glossy plastic" aria-controls="fox-info" aria-expanded="false" disabled><span>Plastic </span>toy<small>2,320 tris</small></button>
+              <button type="button" data-model="examples/fox-heroic.glb" data-texture="512 × 512 color · 256 × 256 material map" aria-controls="fox-info" aria-expanded="false" disabled>Action<span> PBR</span><small>5,104 tris</small></button>
+              <button type="button" data-model="examples/fox-voxel.glb" data-texture="64 × 64 px · Nearest sampling" aria-controls="fox-info" aria-expanded="false" disabled>Voxel<small>588 tris</small></button>
+            </div>
+            <div id="fox-info" hidden>
+              <span class="stats" aria-live="polite"></span>
+              <a class="with-icon" href="examples.html#fixtures">Inspect models &amp; manifests <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="loop">
+          <li><a href="specification.html#discovery">
+            <strong>Discover</strong>
+            <code><b>GET</b> /.well-known/worldfile.json</code>
+            <span>Fetch the world’s style, limits and asset types.</span>
+          </a></li>
+          <li><a href="specification.html#validation">
+            <strong>Validate <small>Optional</small></strong>
+            <code><b>POST</b> /api/validate</code>
+            <span>Check the file against the chosen limits.</span>
+          </a></li>
+          <li><a href="specification.html#uploads">
+            <strong>Upload <small>Optional</small></strong>
+            <code><b>POST</b> /api/upload</code>
+            <span>Send the validated file for review.</span>
+          </a></li>
+        </ol>
+
+        <div id="why" class="why">
+          <div>
+            <h2>Why Worldfile now?</h2>
+            <p>Frontier LLMs recently got surprisingly good at building textured, rigged 3D models from scratch. That makes an old idea feel worth poking at again: small, independent 3D worlds hosted around the web, where anyone can bring their own avatar or contribute props without breaking the art style or frame rate.</p>
+            <p>If your coding agent is going to build or restyle a <code>.glb</code> for someone else’s world, that world needs a way to publish its rules. Putting the art direction and hard limits in one JSON file lets the same document guide the model and drive a deterministic validator, so a small world does not need to build a custom editor.</p>
+            <p>This is an early experiment, and real-time generative world models may make <code>.glb</code> pipelines look quaint in a few years. <a class="with-icon" href="why.html">Read the full note <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          </div>
+          <table>
+            <caption class="sr">How Worldfile works alongside agent skills and MCP</caption>
+            <thead><tr><th>Convention</th><th>Where it lives</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://agentskills.io/specification">SKILL.md</a></th><td>Creator’s agent</td><td>Teaches general modeling craft and workflows.</td></tr>
+              <tr><th scope="row"><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP</a></th><td>Client and tool server</td><td>Connects an agent to tools over a transport such as HTTP.</td></tr>
+              <tr><th scope="row"><code>worldfile.json</code></th><td><strong>Destination server</strong></td><td>Describes the assets a world accepts. Any tool can read the file with a GET.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="example" class="section">
+        <div class="sample">
+          <div>
+            <h2>What a Worldfile looks like</h2>
+            <p>In this example, an avatar and a prop share the same camera and coordinate system. The prop gets a smaller texture and a quarter of the triangles.</p>
+            <p>To check a prop, read <code>assets.prop</code> and send the file to <code>/api/validate?asset=prop</code>.</p>
+            <p>Replace the example URL with your own validator or omit <code>endpoints</code> for a static site. Agents and contributors can still validate files locally.</p>
+          </div>
+          <div class="codebox">
+            <div class="toolbar">
+              <span class="file">worldfile.json</span>
+              <button type="button" class="copy" data-copy="example-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy JSON</span></button>
+            </div>
+            <pre><code id="example-code">{
+  "worldfile_version": "0.1.0",
+  "world": {
+    "name": "Example world",
+    "description": "A shared 3D space.",
+    "projection": "isometric",
+    "aesthetic_guidance": "Use bold shapes and flat colors.",
+    "content_policy": "Family-friendly designs only."
+  },
+  "technical": {
+    "format": "glb",
+    "gltf_version": "2.0",
+    "coordinate_system": { "up": "+Y", "forward": "+Z", "units": "meters" },
+    "allowed_extensions": ["KHR_materials_unlit"]
+  },
+  "assets": {
+    "avatar": {
+      "kind": "avatar",
+      "budgets": {
+        "max_file_bytes": 1000000, "max_triangles": 8000,
+        "max_texture_dimension": 512,
+        "max_total_texture_pixels": 262144
+      }
+    },
+    "prop": {
+      "kind": "prop",
+      "budgets": {
+        "max_file_bytes": 250000, "max_triangles": 2000,
+        "max_texture_dimension": 256,
+        "max_total_texture_pixels": 65536
+      }
+    }
+  },
+  "endpoints": { "validate": "https://example.org/api/validate" }
+}</code></pre>
+          </div>
+        </div>
+        <nav class="next" aria-label="Next steps">
+          <a href="specification.html">
+            <strong>Read the specification <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></strong>
+            <span>Field reference, validation contract and JSON Schema.</span>
+          </a>
+          <a href="examples.html">
+            <strong>Explore examples &amp; Prance Party reference <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></strong>
+            <span>Interactive manifests and repairs, creator guides, live curl commands and test assets.</span>
+          </a>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="28" height="30" alt="">Worldfile</a>
+    <span>Experimental draft · v0.1.0</span>
+    <nav aria-label="Resources">
+      <a href="specification.html">Specification</a>
+      <a href="examples.html#fixtures">Test fixtures</a>
+      <a href="why.html">Why Worldfile</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/issues">Propose a change ↗</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/blob/main/LICENSE">MIT License ↗</a>
+    </nav>
+  </footer>
+  <span class="sr" id="feedback" role="status" aria-atomic="true"></span>
+</body>
+</html>

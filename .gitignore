@@ -1,0 +1,8 @@
+.DS_Store
+.env*
+.worldfile/
+artifacts/
+__pycache__/
+.venv/
+.wrangler/
+node_modules/

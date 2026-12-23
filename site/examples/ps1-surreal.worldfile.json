@@ -1,0 +1,121 @@
+{
+  "worldfile_version": "0.1.0",
+  "world": {
+    "name": "Prance Party · Hex Bump · Low-Poly Surreal",
+    "description": "A midnight shopping district adrift above a peach fog bank. Jump across vanishing hexes and knock your rivals into the void.",
+    "projection": "isometric",
+    "aesthetic_guidance": "Sculpt an uncanny PS1-era shop regular. Aim for 700–1,700 of 2,000 triangles. Loft or lathe offset rings and deform low-segment meshes for an organic silhouette. Taper limbs, hunch the spine, tilt an oversized head or snout. Check the asymmetric resting pose from above. Avoid cube stacks, voxel blocks, bare primitives and stiff T-poses.\nShape the brow, snout or jaw to convey a mood at game scale. Explore squints, sidelong glances or uneven bites. Avoid defaulting to huge glossy eyes and a round freckled muzzle.\nPaint a 64×64–128×128 UV atlas with gradients, baked ambient occlusion, grime, fur or skin folds and crisp prop labels. Eye catchlights are optional. Skip flat fills and dot eyes. NEAREST filtering and KHR_materials_unlit are welcome.",
+    "content_policy": "PG-13 / SFW. No nudity, gore, hate symbols, real-world political/commercial billboards, or visual griefing (oversized opaque boxes, blinding strobes)."
+  },
+  "technical": {
+    "format": "glb",
+    "gltf_version": "2.0",
+    "coordinate_system": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "meters"
+    },
+    "allowed_extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_mesh_quantization",
+      "KHR_materials_unlit",
+      "KHR_texture_transform",
+      "EXT_meshopt_compression",
+      "EXT_texture_webp"
+    ],
+    "texture_filtering": "nearest"
+  },
+  "assets": {
+    "avatar": {
+      "kind": "avatar",
+      "placement": {
+        "type": "floor",
+        "ground_min_y": 0,
+        "ground_tolerance_m": 0.05,
+        "horizontal_center_tolerance_m": 0.25
+      },
+      "bounds_m": {
+        "min_width_x": 0.2,
+        "max_width_x": 1.4,
+        "min_height_y": 0.25,
+        "max_height_y": 2.2,
+        "min_depth_z": 0.2,
+        "max_depth_z": 1.4
+      },
+      "budgets": {
+        "max_file_bytes": 524288,
+        "max_triangles": 2000,
+        "max_vertices": 3000,
+        "max_meshes": 8,
+        "max_primitives": 12,
+        "max_nodes": 64,
+        "max_materials": 4,
+        "max_bones": 24,
+        "max_textures": 2,
+        "max_texture_dimension": 128,
+        "max_total_texture_pixels": 32768,
+        "max_emissive_factor": 1.5
+      },
+      "rig": {
+        "required": false,
+        "type": "gltf_skin",
+        "joint_layout": "free"
+      },
+      "animations": {
+        "required": false,
+        "uploaded_clips": "allow",
+        "fallback_behavior": "procedural_waddle_jump",
+        "supported_clips": [
+          {
+            "name": "idle",
+            "required": false,
+            "loop": true,
+            "min_duration_s": 0.4,
+            "max_duration_s": 4,
+            "description": "Subtle breathing, floating, or gentle idle motion in place."
+          },
+          {
+            "name": "walk",
+            "required": false,
+            "loop": true,
+            "min_duration_s": 0.3,
+            "max_duration_s": 2.5,
+            "description": "In-place locomotion cycle (walking, scuttling, rolling, hopping). Must NOT translate root away from origin."
+          },
+          {
+            "name": "emote",
+            "required": false,
+            "loop": false,
+            "min_duration_s": 0.4,
+            "max_duration_s": 3.5,
+            "description": "Fun expressive action triggered when the player presses E (wave, pinch, spin, dance)."
+          }
+        ],
+        "max_clips": 3,
+        "max_keyframes_per_clip": 240,
+        "max_channels_per_clip": 192,
+        "max_clip_timestamps": 360,
+        "max_sampled_poses_per_clip": 512,
+        "max_root_displacement_m": 0.35,
+        "max_animated_bounds_expansion_m": 0.6,
+        "min_animated_y": -0.35
+      }
+    }
+  },
+  "endpoints": {
+    "prompt_template": "https://prance.party/worlds/hex-bump-enforced/prompt.txt",
+    "upload": "https://prance.party/worlds/hex-bump-enforced/api/upload",
+    "validate": "https://prance.party/worlds/hex-bump-enforced/api/validate"
+  },
+  "extensions": {
+    "party.prance": {
+      "enforcement": "enforced",
+      "quirk_ritual": [
+        "Before modeling, number 6–10 distinct quirks for this concept. Vary proportions, posture, painted motifs and emotes. Include a specific everyday prop held or worn at an absurd scale.",
+        "Pair each quirk with a different face. Vary at least two features per option (profile, eye size or spacing, lids, gaze, jaw, mouth). Keep requested traits. For faceless concepts, vary body language instead.",
+        "Lock the pairs. Draw 1 or 2 distinct 1-based indices with a cryptographic RNG, never intuition or rerolls. Use the pair count for <count>. For one pick change the final 2 to 1.\n  curl -sS \"https://prance.party/api/roll?n=<count>&k=2\"\n  python3 -c \"import secrets; print(secrets.SystemRandom().sample(range(1, <count> + 1), 2))\"",
+        "Use the first drawn pair in full. For a second index, add only its quirk. Show the result in the .glb silhouette, painted UVs and optional emote. Report the numbers, face and quirks to me and in prompt_summary (160 characters max)."
+      ]
+    }
+  }
+}

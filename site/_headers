@@ -1,0 +1,68 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' blob: https://prance.party; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Link: </fonts/geist.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/specification
+  Link: </fonts/geist.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/examples
+  Link: </fonts/geist.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/why
+  Link: </fonts/geist.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/app.js
+  Content-Type: text/javascript; charset=utf-8
+
+/showcase.js
+  Content-Type: text/javascript; charset=utf-8
+
+/fox-stage.js
+  Content-Type: text/javascript; charset=utf-8
+
+/vendor/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/vendor/three-license.txt
+  Content-Type: text/plain; charset=utf-8
+
+/fox-worlds-strip.webp
+  Content-Type: image/webp
+
+/fox-worlds.svg
+  Content-Type: image/svg+xml
+
+/schema/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/schema+json
+
+/examples/*
+  Access-Control-Allow-Origin: *
+
+/examples/*.json
+  Content-Type: application/json
+
+/examples/daily-runway.worldfile.json
+  Cache-Control: no-store
+
+/examples/prompt.txt
+  Content-Type: text/plain; charset=utf-8
+
+/examples/*.glb
+  Content-Type: model/gltf-binary
+
+/examples/*.webp
+  Content-Type: image/webp
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8

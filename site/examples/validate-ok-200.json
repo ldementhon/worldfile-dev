@@ -1,0 +1,39 @@
+{
+  "asset": "avatar",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "UNSUPPORTED_CLIP_STRIPPED",
+      "count": 1,
+      "message": "Removed unrecognized clip 'Walk'. Rename to lowercase 'walk' to activate that animation."
+    }
+  ],
+  "stats": {
+    "bytes": 38624,
+    "triangles": 1534,
+    "vertices": 1074,
+    "meshes": 5,
+    "primitives": 5,
+    "nodes": 6,
+    "materials": 1,
+    "bones": 0,
+    "textures": 1,
+    "maxTextureDim": 64,
+    "texturePixels": 4096,
+    "clips": [
+      "idle",
+      "walk",
+      "emote"
+    ],
+    "bounds": {
+      "widthX": 1.3608840107917786,
+      "heightY": 1.8326560258865356,
+      "depthZ": 1.290969967842102,
+      "minY": 0,
+      "centerX": 0.12809500098228455,
+      "centerZ": -0.05734598636627197
+    },
+    "emoteDurationMs": 1680
+  }
+}

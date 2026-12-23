@@ -1,0 +1,109 @@
+{
+  "worldfile_version": "0.1.0",
+  "world": {
+    "name": "Prance Party",
+    "description": "Walk the daily runway, play Jump-Slither and Hex Bump, or explore the plaza with your own 3D avatar.",
+    "projection": "isometric",
+    "aesthetic_guidance": "Anything goes! Stylized characters, robots, animals, vehicles, or living objects are all welcome. High silhouette readability from an isometric 3/4 view looks best. Avoid flat billboards, floating text walls, or blinding solid-white emissive blocks.",
+    "content_policy": "PG-13 / SFW. No nudity, gore, hate symbols, real-world political/commercial billboards, or visual griefing (oversized opaque boxes, blinding strobes)."
+  },
+  "technical": {
+    "format": "glb",
+    "gltf_version": "2.0",
+    "coordinate_system": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "meters"
+    },
+    "allowed_extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_mesh_quantization",
+      "KHR_materials_unlit",
+      "KHR_texture_transform",
+      "EXT_meshopt_compression",
+      "EXT_texture_webp"
+    ]
+  },
+  "assets": {
+    "avatar": {
+      "kind": "avatar",
+      "placement": {
+        "type": "floor",
+        "ground_min_y": 0,
+        "ground_tolerance_m": 0.05,
+        "horizontal_center_tolerance_m": 0.25
+      },
+      "bounds_m": {
+        "min_width_x": 0.2,
+        "max_width_x": 1.4,
+        "min_height_y": 0.25,
+        "max_height_y": 2.2,
+        "min_depth_z": 0.2,
+        "max_depth_z": 1.4
+      },
+      "budgets": {
+        "max_file_bytes": 2097152,
+        "max_triangles": 10000,
+        "max_vertices": 15000,
+        "max_meshes": 16,
+        "max_primitives": 24,
+        "max_nodes": 128,
+        "max_materials": 8,
+        "max_bones": 48,
+        "max_textures": 4,
+        "max_texture_dimension": 1024,
+        "max_total_texture_pixels": 2097152,
+        "max_emissive_factor": 1.5
+      },
+      "rig": {
+        "required": false,
+        "type": "gltf_skin",
+        "joint_layout": "free"
+      },
+      "animations": {
+        "required": false,
+        "uploaded_clips": "allow",
+        "fallback_behavior": "procedural_waddle_jump",
+        "supported_clips": [
+          {
+            "name": "idle",
+            "required": false,
+            "loop": true,
+            "min_duration_s": 0.4,
+            "max_duration_s": 4,
+            "description": "Subtle breathing, floating, or gentle idle motion in place."
+          },
+          {
+            "name": "walk",
+            "required": false,
+            "loop": true,
+            "min_duration_s": 0.3,
+            "max_duration_s": 2.5,
+            "description": "In-place locomotion cycle (walking, scuttling, rolling, hopping). Must NOT translate root away from origin."
+          },
+          {
+            "name": "emote",
+            "required": false,
+            "loop": false,
+            "min_duration_s": 0.4,
+            "max_duration_s": 3.5,
+            "description": "Fun expressive action triggered when the player presses E (wave, pinch, spin, dance)."
+          }
+        ],
+        "max_clips": 3,
+        "max_keyframes_per_clip": 240,
+        "max_channels_per_clip": 192,
+        "max_clip_timestamps": 360,
+        "max_sampled_poses_per_clip": 512,
+        "max_root_displacement_m": 0.35,
+        "max_animated_bounds_expansion_m": 0.6,
+        "min_animated_y": -0.35
+      }
+    }
+  },
+  "endpoints": {
+    "validate": "https://prance.party/api/validate?world=default",
+    "upload": "https://prance.party/api/upload?world=default",
+    "prompt_template": "https://prance.party/prompt.txt?world=default"
+  }
+}

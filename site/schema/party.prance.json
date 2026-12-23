@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worldfile.dev/schema/party.prance.json",
+  "title": "Prance Party extension for Worldfile v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enforcement": {
+      "enum": ["open", "enforced"]
+    },
+    "quirk_ritual": {
+      "description": "Ordered instructions for pairing ideas and drawing distinct, one-based indices with a cryptographic RNG.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "show": {
+      "$ref": "#/$defs/show"
+    },
+    "runway_prompt": {
+      "$ref": "#/$defs/text",
+      "description": "Brief for the selected show. Matches show.prompt."
+    }
+  },
+  "minProperties": 1,
+  "dependentRequired": {
+    "show": ["runway_prompt"],
+    "runway_prompt": ["show"]
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "budgets": {
+      "type": "object",
+      "description": "Inclusive limits. Use the numbers for this profile, even if the art direction mentions a different target.",
+      "additionalProperties": false,
+      "required": [
+        "max_file_bytes",
+        "max_triangles",
+        "max_vertices",
+        "max_meshes",
+        "max_primitives",
+        "max_nodes",
+        "max_materials",
+        "max_bones",
+        "max_textures",
+        "max_texture_dimension",
+        "max_total_texture_pixels",
+        "max_emissive_factor"
+      ],
+      "properties": {
+        "max_file_bytes": {
+          "$ref": "#/$defs/size",
+          "description": "Original GLB length in bytes."
+        },
+        "max_triangles": {
+          "$ref": "#/$defs/count",
+          "description": "Count each rendered instance."
+        },
+        "max_vertices": {
+          "$ref": "#/$defs/size",
+          "description": "Sum POSITION counts per primitive instance."
+        },
+        "max_meshes": {
+          "$ref": "#/$defs/size"
+        },
+        "max_primitives": {
+          "$ref": "#/$defs/size"
+        },
+        "max_nodes": {
+          "$ref": "#/$defs/size"
+        },
+        "max_materials": {
+          "$ref": "#/$defs/count"
+        },
+        "max_bones": {
+          "$ref": "#/$defs/count",
+          "description": "Distinct joint nodes across all skins."
+        },
+        "max_textures": {
+          "$ref": "#/$defs/count",
+          "description": "Larger of image and texture counts."
+        },
+        "max_texture_dimension": {
+          "$ref": "#/$defs/count",
+          "description": "Pixels per edge."
+        },
+        "max_total_texture_pixels": {
+          "$ref": "#/$defs/count",
+          "description": "Sum of decoded image widths times heights."
+        },
+        "max_emissive_factor": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      }
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sky",
+        "fog",
+        "density",
+        "key",
+        "fill",
+        "rim",
+        "deck",
+        "trim",
+        "glow",
+        "floor",
+        "accent",
+        "secondary"
+      ],
+      "properties": {
+        "sky": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/color"
+          }
+        },
+        "fog": {
+          "$ref": "#/$defs/color"
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "key": {
+          "$ref": "#/$defs/color"
+        },
+        "fill": {
+          "$ref": "#/$defs/color"
+        },
+        "rim": {
+          "$ref": "#/$defs/color"
+        },
+        "deck": {
+          "$ref": "#/$defs/color"
+        },
+        "trim": {
+          "$ref": "#/$defs/color"
+        },
+        "glow": {
+          "$ref": "#/$defs/color"
+        },
+        "floor": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dayKey", "themeId", "themeName", "promptId", "prompt", "format", "endsAt", "worldfile"],
+      "properties": {
+        "dayKey": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "themeId": {
+          "$ref": "#/$defs/text"
+        },
+        "themeName": {
+          "$ref": "#/$defs/text"
+        },
+        "theme": {
+          "$ref": "#/$defs/theme",
+          "description": "Inline definition for a custom theme."
+        },
+        "promptId": {
+          "$ref": "#/$defs/text"
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "format": {
+          "enum": ["solo", "walkoff"]
+        },
+        "endsAt": {
+          "$ref": "#/$defs/count",
+          "description": "Unix timestamp in milliseconds."
+        },
+        "worldfile": {
+          "type": "string",
+          "pattern": "^/(?:[^/?#\\s]+/)*\\.well-known/worldfile\\.json$"
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tagline",
+        "stageArchetype",
+        "tier",
+        "signText",
+        "palette",
+        "aesthetic_guidance",
+        "worldfileBudgets",
+        "pixelArtFilter"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "maxLength": 60
+        },
+        "tagline": {
+          "$ref": "#/$defs/text",
+          "maxLength": 120
+        },
+        "stageArchetype": {
+          "enum": [
+            "midnight_strip_mall",
+            "sunlit_botanical",
+            "retro_tv_studio",
+            "liminal_office",
+            "monochrome_moon",
+            "toybox_attic"
+          ]
+        },
+        "tier": {
+          "enum": ["ps1_crunchy", "n64_sculpt", "toybox_clean", "ultra_minimal"]
+        },
+        "signText": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/text",
+            "maxLength": 24
+          }
+        },
+        "palette": {
+          "$ref": "#/$defs/palette"
+        },
+        "aesthetic_guidance": {
+          "$ref": "#/$defs/text",
+          "maxLength": 1600
+        },
+        "worldfileBudgets": {
+          "$ref": "#/$defs/budgets"
+        },
+        "pixelArtFilter": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

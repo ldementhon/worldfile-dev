@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worldfile.dev/schema/v0.1.json",
+  "title": "Worldfile v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["worldfile_version", "world", "technical", "assets"],
+  "properties": {
+    "worldfile_version": {
+      "const": "0.1.0"
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "projection", "aesthetic_guidance", "content_policy"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "projection": {
+          "$ref": "#/$defs/text"
+        },
+        "aesthetic_guidance": {
+          "type": "string",
+          "description": "Art direction for the creator."
+        },
+        "content_policy": {
+          "$ref": "#/$defs/text"
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "palette": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "lighting": {
+              "$ref": "#/$defs/text"
+            },
+            "shading": {
+              "$ref": "#/$defs/text"
+            },
+            "texel_density_px_per_m": {
+              "$ref": "#/$defs/positive"
+            }
+          },
+          "minProperties": 1,
+          "description": "Creative targets for artists and tools. These are not rejection criteria."
+        }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "gltf_version", "coordinate_system", "allowed_extensions"],
+      "properties": {
+        "format": {
+          "const": "glb"
+        },
+        "gltf_version": {
+          "const": "2.0"
+        },
+        "coordinate_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["up", "forward", "units"],
+          "properties": {
+            "up": {
+              "const": "+Y"
+            },
+            "forward": {
+              "const": "+Z"
+            },
+            "units": {
+              "const": "meters"
+            }
+          }
+        },
+        "allowed_extensions": {
+          "type": "array",
+          "description": "glTF extensions supported by this destination. Reject unknown required extensions and remove unsupported optional ones.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+$"
+          },
+          "examples": [
+            [
+              "KHR_draco_mesh_compression",
+              "KHR_mesh_quantization",
+              "KHR_materials_unlit",
+              "KHR_texture_transform",
+              "EXT_meshopt_compression",
+              "EXT_texture_webp"
+            ]
+          ]
+        },
+        "texture_filtering": {
+          "enum": ["linear", "nearest"],
+          "description": "Host sampling override. Omit to leave sampling to the GLB and renderer."
+        }
+      },
+      "description": "Shared by every asset. No inheritance or overrides."
+    },
+    "assets": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Use an asset ID as the asset query parameter. Required when several IDs exist.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "validate": {
+          "$ref": "#/$defs/endpoint",
+          "description": "POST a GLB for a stateless report."
+        },
+        "upload": {
+          "$ref": "#/$defs/endpoint",
+          "description": "POST a multipart form for the same asset ID as validation."
+        },
+        "prompt_template": {
+          "$ref": "#/$defs/endpoint",
+          "description": "GET a public, unfilled prompt."
+        }
+      },
+      "minProperties": 1,
+      "dependentRequired": {
+        "upload": ["validate"]
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Optional, independently namespaced host data. Unknown namespaces may be ignored.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "description": "A destination’s self-contained 3D asset contract. Refresh for a new profile or event.",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "endpoint": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^/?#@\\s]+(?:/[^?#\\s]*)?(?:\\?(?!(?:[^#\\s]*&)?(?:claim|asset)(?:=|&|$))[^#\\s]*)?$",
+      "description": "Absolute HTTP(S) URL. Preserve profile paths and query parameters. Publish without claims or asset selectors."
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "budgets"],
+      "properties": {
+        "kind": {
+          "enum": ["avatar", "prop", "structure", "other"],
+          "description": "Descriptive category. Several IDs can share the same kind."
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "aesthetic_guidance": {
+          "$ref": "#/$defs/text"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "bounds_m": {
+          "$ref": "#/$defs/bounds"
+        },
+        "budgets": {
+          "$ref": "#/$defs/budgets"
+        },
+        "rig": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "type", "joint_layout"],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "type": {
+              "const": "gltf_skin"
+            },
+            "joint_layout": {
+              "const": "free"
+            }
+          }
+        },
+        "animations": {
+          "$ref": "#/$defs/animations"
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["floor", "free"]
+        },
+        "ground_min_y": {
+          "type": "number",
+          "description": "Target Y of the lowest displayed vertex."
+        },
+        "ground_tolerance_m": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "horizontal_center_tolerance_m": {
+          "$ref": "#/$defs/nonnegative",
+          "description": "Apply to X and Z independently."
+        }
+      },
+      "description": "Omit to skip all placement checks. Center tolerance applies independently on X and Z.",
+      "if": {
+        "properties": {
+          "type": {
+            "const": "floor"
+          }
+        }
+      },
+      "then": {
+        "required": ["ground_min_y", "ground_tolerance_m"]
+      },
+      "else": {
+        "properties": {
+          "ground_min_y": false,
+          "ground_tolerance_m": false
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "description": "Inclusive extents of the world-space rest AABB in meters, after transforms, morphs and skinning. Each minimum must be at most its maximum.",
+      "additionalProperties": false,
+      "properties": {
+        "min_width_x": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "max_width_x": {
+          "$ref": "#/$defs/positive"
+        },
+        "min_height_y": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "max_height_y": {
+          "$ref": "#/$defs/positive"
+        },
+        "min_depth_z": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "max_depth_z": {
+          "$ref": "#/$defs/positive"
+        }
+      },
+      "minProperties": 1
+    },
+    "budgets": {
+      "type": "object",
+      "description": "Independent inclusive caps. Omitted optional fields have no published limit. Host decoder work limits still apply.",
+      "additionalProperties": false,
+      "required": ["max_file_bytes", "max_triangles", "max_texture_dimension", "max_total_texture_pixels"],
+      "properties": {
+        "max_file_bytes": {
+          "$ref": "#/$defs/size",
+          "description": "Original GLB length in bytes."
+        },
+        "max_triangles": {
+          "$ref": "#/$defs/count",
+          "description": "Count each rendered instance."
+        },
+        "max_vertices": {
+          "$ref": "#/$defs/size",
+          "description": "Sum POSITION counts per primitive instance."
+        },
+        "max_meshes": {
+          "$ref": "#/$defs/size"
+        },
+        "max_primitives": {
+          "$ref": "#/$defs/size"
+        },
+        "max_nodes": {
+          "$ref": "#/$defs/size"
+        },
+        "max_materials": {
+          "$ref": "#/$defs/count"
+        },
+        "max_bones": {
+          "$ref": "#/$defs/count",
+          "description": "Distinct joint nodes across all skins."
+        },
+        "max_textures": {
+          "$ref": "#/$defs/count",
+          "description": "Larger of image and texture counts."
+        },
+        "max_texture_dimension": {
+          "$ref": "#/$defs/count",
+          "description": "Pixels per edge."
+        },
+        "max_total_texture_pixels": {
+          "$ref": "#/$defs/count",
+          "description": "Sum of decoded image widths times heights."
+        },
+        "max_emissive_factor": {
+          "$ref": "#/$defs/nonnegative"
+        }
+      }
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "uploaded_clips", "fallback_behavior", "supported_clips", "max_clips"],
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "Require at least one supported clip. Individual required clips apply independently."
+        },
+        "uploaded_clips": {
+          "enum": ["allow", "strip"]
+        },
+        "fallback_behavior": {
+          "$ref": "#/$defs/text"
+        },
+        "supported_clips": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Use unique case-sensitive names. Required clips must be present and fit within max_clips.",
+          "items": {
+            "$ref": "#/$defs/clip"
+          }
+        },
+        "max_clips": {
+          "$ref": "#/$defs/count"
+        },
+        "max_keyframes_per_clip": {
+          "$ref": "#/$defs/size",
+          "description": "Timestamp limit per sampler."
+        },
+        "max_channels_per_clip": {
+          "$ref": "#/$defs/size"
+        },
+        "max_clip_timestamps": {
+          "$ref": "#/$defs/size",
+          "description": "Distinct key times across the clip."
+        },
+        "max_sampled_poses_per_clip": {
+          "$ref": "#/$defs/size",
+          "description": "Includes derived sample times."
+        },
+        "max_root_displacement_m": {
+          "$ref": "#/$defs/nonnegative",
+          "description": "Maximum horizontal shift of the displayed AABB center from rest for looping clips."
+        },
+        "max_animated_bounds_expansion_m": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "min_animated_y": {
+          "type": "number",
+          "description": "Optional minimum sampled Y coordinate in meters, across all kept clips."
+        }
+      },
+      "if": {
+        "properties": {
+          "uploaded_clips": {
+            "const": "strip"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "required": {
+            "const": false
+          },
+          "supported_clips": {
+            "maxItems": 0
+          },
+          "max_clips": {
+            "const": 0
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "max_keyframes_per_clip",
+          "max_channels_per_clip",
+          "max_clip_timestamps",
+          "max_sampled_poses_per_clip",
+          "max_root_displacement_m",
+          "max_animated_bounds_expansion_m"
+        ],
+        "properties": {
+          "supported_clips": {
+            "minItems": 1
+          },
+          "max_clips": {
+            "minimum": 1
+          }
+        }
+      },
+      "description": "Omission means static. Check clip references and strip all clips with a warning. For allow, enforce required clips and all declared motion limits."
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required", "loop", "min_duration_s", "max_duration_s", "description"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "min_duration_s": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "max_duration_s": {
+          "$ref": "#/$defs/positive"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

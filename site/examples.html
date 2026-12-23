@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples &amp; reference · Worldfile</title>
+  <meta name="description" content="Compare four manifests, repair a rejected upload, adapt an avatar or prop and try Prance Party’s API with downloadable GLB test fixtures.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://worldfile.dev/examples">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="text/plain" title="Worldfile for agents" href="llms.txt">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Worldfile">
+  <meta property="og:title" content="Examples &amp; reference · Worldfile">
+  <meta property="og:description" content="Compare four manifests, repair a rejected upload, adapt an avatar or prop and try Prance Party’s API with downloadable GLB test fixtures.">
+  <meta property="og:url" content="https://worldfile.dev/examples">
+  <meta property="og:image" content="https://worldfile.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A low-poly fox on a grassy island, measured against a Worldfile bounding box.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.73-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.37.79 1.08.79 2.18v3.17c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v8.5A1.5 1.5 0 0 0 4 15h1"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="36" alt="">Worldfile</a>
+      <a class="version" href="specification.html">v0.1 draft</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="specification.html">Specification</a>
+        <a href="examples.html" aria-current="page">Examples &amp; Reference</a>
+        <a href="why.html">Why</a>
+      </nav>
+      <a class="github" aria-label="View on GitHub" href="https://github.com/ldementhon/worldfile-dev" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="wrap page-head">
+      <h1>Examples &amp; reference</h1>
+      <nav class="jump" aria-label="Page contents">
+        <a href="#manifests">Sample worlds</a>
+        <a href="#repair">Fix an upload</a>
+        <a href="#contributing">Contributing</a>
+        <a href="#prance-party">Prance Party</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#fixtures">Test fixtures</a>
+      </nav>
+    </header>
+
+    <section id="manifests" class="viewer wrap section">
+      <div class="section-head">
+        <div>
+          <h2>Sample worlds</h2>
+          <p>Compare two live Prance Party rooms, a static village with four asset IDs and no backend, and a daily show using an extension.</p>
+        </div>
+      </div>
+      <div class="choices worlds" aria-label="Sample manifests">
+        <a id="open-plaza" href="examples/open-plaza.worldfile.json">
+          <img src="plaza.webp" width="52" height="52" alt=""><span>Open plaza<small>Prance Party</small></span>
+        </a>
+        <a id="ps1-surreal" href="examples/ps1-surreal.worldfile.json">
+          <img src="surreal.webp" width="52" height="52" alt=""><span>PS1 surreal<small>Hex Bump</small></span>
+        </a>
+        <a id="static-only" href="examples/static-only.worldfile.json">
+          <img src="cozy.webp" width="52" height="52" alt=""><span id="garden-furniture">Village assets<small>Mosswood Village</small></span>
+        </a>
+        <a id="daily-runway" href="examples/daily-runway.worldfile.json">
+          <img src="runway.webp" width="52" height="52" alt=""><span>Daily runway<small>Rotating show</small></span>
+        </a>
+      </div>
+      <div id="manifest" class="panel split" hidden>
+        <div class="summary">
+          <div class="budget">
+            <div id="asset-picker" hidden>
+              <div>
+                <label for="asset-choice">Mosswood asset</label>
+                <a class="with-icon" href="#fixtures">Test fixtures <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+              <select id="asset-choice">
+                <option value="avatar">Avatar</option>
+                <option value="garden_furniture">Garden furniture</option>
+                <option value="handheld">Handheld</option>
+                <option value="cottage">Cottage · limits only</option>
+              </select>
+            </div>
+            <label for="mesh">Triangles <span><b id="mesh-value">1,534 / </b><b id="tris"></b></span></label>
+            <meter id="mesh" min="0" max="10000" value="1534"></meter>
+            <label for="edge">Texture edge <span><b id="edge-value">64 / </b><b id="pixels"></b></span></label>
+            <meter id="edge" min="0" max="1024" value="64"></meter>
+            <dl>
+              <div><dt>Uploaded clips</dt><dd id="clips"></dd></div>
+              <div id="placement" hidden><dt>Placement</dt><dd></dd></div>
+              <div id="ritual"><dt><a href="#quirks">Quirk roll</a></dt><dd id="roll"></dd></div>
+            </dl>
+          </div>
+          <img id="prop-preview" src="examples/lantern.webp" loading="lazy" hidden width="728" height="854" alt="Mosswood path lantern">
+          <p class="note" id="manifest-note" aria-live="polite"></p>
+          <p class="note" id="runway-note" hidden>
+            The <a href="https://prance.party/worlds/runway/.well-known/worldfile.json" target="_blank" rel="noopener">runway manifest ↗</a> changes daily and uses <code>Cache-Control: no-store</code>.
+            <button type="button" id="live-show">Load today’s show</button>
+          </p>
+        </div>
+        <div class="codebox">
+          <div class="toolbar">
+            <span class="file"></span>
+            <a class="raw" href="examples/open-plaza.worldfile.json" target="_blank" rel="noopener">Raw file <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+            <button type="button" class="copy" data-copy="manifest-code" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy JSON</span></button>
+          </div>
+          <pre tabindex="0" aria-label="Manifest JSON"><code id="manifest-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="repair">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <h2>Fix a rejected upload</h2>
+            <p>Prance Party’s <code>POST /api/upload</code> returns <strong>422</strong> for an invalid model. Test your fix with <code>POST /api/validate</code>. It returns <strong>200</strong> even on failure, so always check <code>valid</code>.</p>
+          </div>
+        </div>
+        <div class="viewer" id="responses">
+          <div class="split reports">
+            <div class="cases" role="group" aria-label="Upload failure examples">
+              <a href="examples/validate-error-422.json">Grounding</a>
+              <a href="examples/validate-triangles-422.json">Triangles</a>
+              <a href="examples/validate-texture-422.json">Texture size</a>
+            </div>
+            <div class="choices statuses" aria-label="Validation responses">
+              <a id="rejected" href="examples/validate-error-422.json"><b>422</b> Upload failed</a>
+              <a id="passed" href="examples/validate-ok-200.json"><b>200</b> Validation passed</a>
+            </div>
+          </div>
+          <div class="panel split" id="response" hidden>
+            <div class="summary">
+              <div class="diagram" aria-hidden="true">
+                <div id="ground" hidden>
+                  <img src="fox-front.webp" loading="lazy" width="400" height="520" alt="">
+                  <span>y = 0</span>
+                  <b></b>
+                </div>
+                <div id="reduce" hidden>
+                  <span></span>
+                  <svg class="icon"><use href="#arrow"/></svg>
+                  <span></span>
+                </div>
+              </div>
+              <p class="note" id="response-note" aria-live="polite"></p>
+            </div>
+            <div class="codebox">
+              <div class="toolbar">
+                <span class="file"></span>
+                <a class="raw" href="examples/validate-error-422.json" target="_blank" rel="noopener">Raw file <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+                <button type="button" class="copy" data-copy="response-code" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy JSON</span></button>
+              </div>
+              <pre tabindex="0" aria-label="Response JSON"><code id="response-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contributing" class="wrap section">
+      <div class="section-head">
+        <div>
+          <h2>Contributing to a world</h2>
+          <p>Read the current <a href="specification.html#discovery">worldfile.json</a>. Choose an <a href="specification.html#assets">asset ID</a> and check the camera, art direction and content policy. Work in Blender or Blockbench, or give the public manifest and references to a coding agent or web chat for a Python script you can inspect and run.</p>
+        </div>
+      </div>
+      <div class="paths">
+        <div>
+          <h3>Adapt a character you already have</h3>
+          <p>Keep the traits that make a character recognizable at a distance. For our courier, those are the orange coat, pointed ears, white-tipped tail and cobalt scarf with its gold clasp.</p>
+          <p>Start from a sketch, <a href="examples/fox-sheet.webp">character sheet</a> or base GLB. To move the <a href="#fixtures">cel fox</a> into <a href="#ps1-surreal">Hex Bump</a>, rebuild the 4,478-triangle mesh within the 2,000-triangle cap. Paint the outlines and scarf folds onto a 128 × 128 map. Keep the walk loop in place.</p>
+          <a class="with-icon" href="examples/prompt.txt" target="_blank" rel="noopener">Annotated agent prompt <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <div>
+          <h3 id="lantern">Build a prop for someone else’s world</h3>
+          <figure class="lantern">
+            <img src="examples/lantern.webp" width="728" height="854" loading="lazy" alt="A wood and brass path lantern with a green tiled roof and amber glass">
+            <figcaption>Path lantern<br>1.14&nbsp;m tall</figcaption>
+          </figure>
+          <p>In <a href="#garden-furniture">Mosswood Village</a>, a path lantern and a hand lamp are both props. Choose <code>garden_furniture</code> for the path. The 1,500-triangle budget leaves room for a curved handle and a tiled roof that reads from above. Paint the glass and wood on a single 256&nbsp;px map.</p>
+          <p>The <a href="#fixtures">sample lantern</a> uses 1,328 triangles. For <code>handheld</code>, rebuild it with at most 500 triangles, use a 128&nbsp;px map, keep it within 0.5&nbsp;m and move the origin to the grip.</p>
+        </div>
+      </div>
+      <h3>Check the export</h3>
+      <ol class="checks">
+        <li><strong>Export a self-contained GLB.</strong> Embed every texture. Check the <a href="specification.html#coordinates">axes, bounds and placement</a>, then view the silhouette from <code>world.projection</code>. Preview any <a href="specification.html#animations">supported clips</a> using their exact names.</li>
+        <li><strong>Validate against the chosen asset.</strong> Check locally with the manifest. If the world publishes <code>endpoints.validate</code>, send the same file there with the <a href="specification.html#assets">asset ID</a>. Fix the source and re-export until <code>valid</code> is true. Read warnings even on HTTP 200.</li>
+        <li><strong>Share on your terms.</strong> For a static world, deliver the file through the community’s usual channel. If you choose to <a href="specification.html#uploads">upload</a>, send the validated bytes with <code>asset_name</code> and <code>built_with</code>. Leave <code>allow_download</code> false unless you want to share the model. Keep private claims out of prompts, files and logs.</li>
+      </ol>
+    </section>
+
+    <section id="prance-party" class="reference-game">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <h2>Prance Party reference</h2>
+            <p><a href="https://prance.party" target="_blank" rel="noopener">Prance Party ↗</a> accepts avatars. Its <a href="schema/party.prance.json">extension schema</a> describes the optional <code>extensions["party.prance"]</code> object. The game publishes its model checks in the <a href="specification.html#assets">core asset contract</a>.</p>
+          </div>
+          <a class="with-icon" href="#quickstart">Try the curl commands <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+
+        <section id="profiles" class="topic">
+          <h3>Room profiles &amp; daily shows</h3>
+          <div>
+            <p>The <a href="https://prance.party/.well-known/worldfile.json">default manifest</a> can point to today’s runway. Use <code>?world=default</code> to pin the base plaza. A <code>/worlds/&lt;id&gt;/</code> prefix or <code>?world=&lt;id&gt;</code> selects a room for discovery, prompts, validation and upload. Conflicting selections return 400. Unknown or disabled profiles return 404.</p>
+            <p>Without an explicit room, a claim selects its owner’s room when the request starts. Anonymous validation follows the server default. Stable manifests use <code>Cache-Control: public, max-age=60</code>.</p>
+            <p>The <a href="#ps1-surreal">Hex Bump sample</a> uses the optional <code>hex-bump-enforced</code> profile. The open room has different limits. Whether <code>enforcement</code> is <code>open</code> or <code>enforced</code>, use the budgets in the selected manifest.</p>
+            <p>Under <code>/worlds/runway/</code>, the <a href="#daily-runway">daily show</a> includes <code>show</code> and a <code>runway_prompt</code> matching <code>show.prompt</code>. Read the UTC <code>dayKey</code>, theme, prompt and format. Refresh when <code>endsAt</code> passes (Unix milliseconds). For tomorrow, fetch <code>/worlds/runway/tomorrow/.well-known/worldfile.json</code> and keep <code>?slot=tomorrow</code> on its endpoints. Both slots use <code>Cache-Control: no-store</code>.</p>
+            <details>
+              <summary>Avatar budgets, bounds &amp; clips</summary>
+              <table class="budgets">
+                <caption>Inclusive caps for two reference profiles</caption>
+                <thead><tr><th>Budget field</th><th>Open plaza</th><th>PS1 surreal</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>max_<wbr>file_<wbr>bytes</code></th><td>2,097,152</td><td>524,288</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>triangles</code></th><td>10,000</td><td>2,000</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>vertices</code></th><td>15,000</td><td>3,000</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>meshes</code></th><td>16</td><td>8</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>primitives</code></th><td>24</td><td>12</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>nodes</code></th><td>128</td><td>64</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>materials</code></th><td>8</td><td>4</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>bones</code></th><td>48</td><td>24</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>textures</code></th><td>4</td><td>2</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>texture_<wbr>dimension</code></th><td>1,024 px</td><td>128 px</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>total_<wbr>texture_<wbr>pixels</code></th><td>2,097,152</td><td>32,768</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>emissive_<wbr>factor</code></th><td>1.5</td><td>1.5</td></tr>
+                </tbody>
+              </table>
+              <p>The PS1 profile suggests 700–1,700 triangles within its 2,000-triangle cap, uses nearest filtering and welcomes unlit materials. Both profiles support these glTF extensions.</p>
+              <ul class="extensions">
+                <li>KHR_draco_mesh_compression</li><li>KHR_mesh_quantization</li>
+                <li>KHR_materials_unlit</li><li>KHR_texture_transform</li>
+                <li>EXT_meshopt_compression</li><li>EXT_texture_webp</li>
+              </ul>
+              <table>
+                <caption>Prance Party · <code>bounds_m</code> in meters</caption>
+                <thead><tr><th>Extent</th><th>Minimum</th><th>Maximum</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">X · width</th><td><code>min_<wbr>width_x</code> 0.20</td><td><code>max_<wbr>width_x</code> 1.40</td></tr>
+                  <tr><th scope="row">Y · height</th><td><code>min_<wbr>height_y</code> 0.25</td><td><code>max_<wbr>height_y</code> 2.20</td></tr>
+                  <tr><th scope="row">Z · depth</th><td><code>min_<wbr>depth_z</code> 0.20</td><td><code>max_<wbr>depth_z</code> 1.40</td></tr>
+                </tbody>
+              </table>
+              <p>Feet must rest within 0.05 m of Y = 0. The X and Z centers must each lie within 0.25 m of the origin. The validator allows 1e-7 m for rounding at the boundaries.</p>
+              <p>Rigging is optional. The plaza uses <code>procedural_waddle_jump</code> when the corresponding clips are missing.</p>
+              <table>
+                <caption>Supported plaza clips</caption>
+                <thead><tr><th>Name</th><th>Duration</th><th>Playback</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>idle</code></th><td>0.4–4.0 s</td><td>Loop in place</td></tr>
+                  <tr><th scope="row"><code>walk</code></th><td>0.3–2.5 s</td><td>Loop without root travel</td></tr>
+                  <tr><th scope="row"><code>emote</code></th><td>0.4–3.5 s</td><td>One shot on E</td></tr>
+                </tbody>
+              </table>
+              <table class="budgets">
+                <caption>Animation limits per plaza avatar</caption>
+                <thead><tr><th>Animation field</th><th>Limit</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>max_<wbr>clips</code></th><td>3 retained clips</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>keyframes_<wbr>per_<wbr>clip</code></th><td>240 timestamps per sampler</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>channels_<wbr>per_<wbr>clip</code></th><td>192 channels</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>clip_<wbr>timestamps</code></th><td>360 distinct key times</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>sampled_<wbr>poses_<wbr>per_<wbr>clip</code></th><td>512 poses, including derived times</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>root_<wbr>displacement_<wbr>m</code></th><td>0.35 m for idle and walk</td></tr>
+                  <tr><th scope="row"><code>max_<wbr>animated_<wbr>bounds_<wbr>expansion_<wbr>m</code></th><td>0.60 m on each side</td></tr>
+                  <tr><th scope="row"><code>min_<wbr>animated_<wbr>y</code></th><td>−0.35 m for every clip</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </section>
+
+        <section id="quirks" class="topic">
+          <h3>Quirk ritual</h3>
+          <div>
+            <p>Some rooms include <code>quirk_ritual</code>, an ordered list of creative instructions. For the <a href="#ps1-surreal">PS1 example</a>, list 6–10 concept-specific quirks. Pair each with a face that varies at least two features, or a distinct pose for faceless characters. Preserve requested traits.</p>
+            <p>Lock the pairs first. Draw one or two distinct, one-based indices with a cryptographically secure random number generator. Keep the order and avoid rerolls. Use the first pair in full and only the second quirk. Report the draw, face and quirks to the creator and in <code>prompt_summary</code>.</p>
+            <div class="codebox">
+              <div class="toolbar">
+                <span class="file">GET /api/roll</span>
+                <button type="button" class="copy" data-copy="roll-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy curl</span></button>
+              </div>
+              <pre><code id="roll-code">curl -sS 'https://prance.party/api/roll?n=8&amp;k=2'</code></pre>
+            </div>
+            <p>For <code>{"indices":[6,2]}</code>, use face 6 and quirks 6 and 2. Defaults are <code>n=8</code> and <code>k=2</code>. Accept one integer per parameter, <code>2 ≤ n ≤ 20</code> and <code>1 ≤ k ≤ min(3,n)</code>. Invalid input returns 400. The response uses <code>Cache-Control: no-store</code> and CORS <code>*</code>. The <a href="#claims">rate limit</a> is 60 rolls per IP per rolling minute, independent of validation and upload.</p>
+            <p>Offline, use Python’s <a href="https://docs.python.org/3/library/secrets.html">secrets</a> module and draw with <code>secrets.SystemRandom().sample(range(1, n + 1), k)</code>.</p>
+          </div>
+        </section>
+
+        <section id="claims" class="topic">
+          <h3>Session claims &amp; rate limits</h3>
+          <div>
+            <p>A <code>clm_</code> session claim lets a tool validate or submit an avatar for one player. It grants no sign-in, movement or moderation access. The claim survives disconnects and lasts 24 hours. Automatic renewal allows 15 minutes of overlap after expiry. Manual rotation revokes both keys immediately.</p>
+            <p>Add <code>claim=&lt;token&gt;</code> only to trusted Prance Party validation and upload URLs over HTTPS. Redact it from logs and keep it out of prompts, files and public manifests. Validation accepts anonymous requests or a claim for player progress. Uploads require a claim. An invalid claim or a missing upload claim returns 401.</p>
+            <p><code>POST /api/validate</code> accepts a multipart file or raw <code>application/octet-stream</code>. Combined buffer-view and accessor work is capped at 32 MiB. Large alpha-blended geometry over 1 m on any axis triggers <code>LARGE_BLEND</code>. A retained emote adds <code>emoteDurationMs</code> to the stats.</p>
+            <p><code>POST /api/upload</code> uses the <a href="specification.html#uploads">multipart contract</a>. The default <code>asset_name</code> is “My avatar”. A malformed form returns 400. For a 422 response, <a href="#repair">fix the validation errors</a> before trying again.</p>
+            <table>
+              <caption>Rolling limits across rooms</caption>
+              <thead><tr><th>Request</th><th>Limit</th><th>Window</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Roll</th><td>60 per IP</td><td>1 minute</td></tr>
+                <tr><th scope="row">Validate</th><td>30 per IP</td><td>1 minute</td></tr>
+                <tr><th scope="row">Upload</th><td>5 per player, 10 per IP</td><td>10 minutes</td></tr>
+              </tbody>
+            </table>
+            <p>On 429, wait the number of seconds in <code>Retry-After</code> before trying again.</p>
+            <p>A reviewed submission returns <code>asset</code>, <code>ok</code>, <code>status</code>, <code>submissionId</code>, <code>avatar_id</code>, <code>sha256</code>, <code>message</code>, <code>stats</code> and <code>warnings</code>. It can include a runway <code>entryId</code> and <code>timings</code> with <code>queueMs</code>, <code>renderMs</code>, <code>renderReused</code> and <code>decisionReused</code>.</p>
+          </div>
+        </section>
+
+        <section id="moderation" class="topic">
+          <h3>Moderation &amp; contact sheets</h3>
+          <div>
+            <div class="studio">
+              <div>
+                <p>Prance Party renders the sanitized model in a studio with network requests blocked. A 768 × 768 WebP sheet shows front, isometric, side and back views. With retained clips, two motion frames extend the sheet to 768 × 1152.</p>
+                <p>For the first frame, the studio uses 25% of walk. If walk is missing, it uses 50% of idle or 25% of emote. For the second, it uses 50% of emote, falling back to 75% of walk or 50% of idle.</p>
+              </div>
+              <a href="examples/fox-sheet.webp" target="_blank" rel="noopener">
+                <img src="examples/fox-sheet.webp" alt="Fox contact sheet with four views and two frames from the walk and emote clips" width="768" height="1152" loading="lazy">
+                Full contact sheet ↗
+              </a>
+            </div>
+            <p>The review covers the sheet and display metadata. Uncertain or unavailable decisions go to human review (<code>pending_mod</code>). The player’s preview stays private until approval. Approval respects the original room, asset ID and any newer selection. Revocation applies across rooms by sanitized hash.</p>
+            <p>A render failure leaves the previous avatar in place. A busy queue returns <strong>503</strong> with <code>Retry-After: 2</code>, a timeout returns <strong>504</strong> and other render failures return <strong>502</strong>.</p>
+          </div>
+        </section>
+      </div>
+
+      <section id="quickstart" class="band">
+        <div class="wrap section">
+          <div class="section-head">
+            <div>
+              <h3>Publish &amp; test quickstart</h3>
+              <p>To publish your own manifest, adapt the <a href="index.html#example">minimal example</a> and <a href="specification.html#discovery">serve it as JSON</a>. To try all three steps, use Prance Party’s base room below.</p>
+            </div>
+          </div>
+          <ol class="start">
+            <li>
+              <div>
+                <h4>Discover</h4>
+                <p>Fetch the plaza manifest. Check the <code>avatar</code> entry and keep the room selector on both service URLs.</p>
+              </div>
+              <div class="codebox">
+                <div class="toolbar">
+                  <span class="file">Discover</span>
+                  <button type="button" class="copy" data-copy="get-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy curl</span></button>
+                </div>
+                <pre><code id="get-code">curl -fsS \
+  'https://prance.party/.well-known/worldfile.json?world=default'</code></pre>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>Validate</h4>
+                <p>Save <code>fox.glb</code> from the <a href="#fixtures">test fixtures</a>. Run this in the same directory. Check that <code>asset</code> is <code>avatar</code> and <code>valid</code> is true, even on HTTP 200.</p>
+              </div>
+              <div class="codebox">
+                <div class="toolbar">
+                  <span class="file">Validate</span>
+                  <button type="button" class="copy" data-copy="validate-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy curl</span></button>
+                </div>
+                <pre><code id="validate-code">curl -sS -F 'file=@./fox.glb' \
+  'https://prance.party/api/validate?world=default&amp;asset=avatar'</code></pre>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>Upload</h4>
+                <p>This submits the avatar for review. Only run it if you want to publish. Set <code>CLAIM</code> privately from your <a href="#claims">Prance Party session</a> and use the same validated file.</p>
+              </div>
+              <div class="codebox">
+                <div class="toolbar">
+                  <span class="file">Upload</span>
+                  <button type="button" class="copy" data-copy="upload-code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy curl</span></button>
+                </div>
+                <pre><code id="upload-code">test -n "$CLAIM" &amp;&amp; curl -sS \
+  -F 'file=@./fox.glb' -F 'asset_name=Fox courier' \
+  "https://prance.party/api/upload?world=default&amp;asset=avatar&amp;claim=$CLAIM"</code></pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </section>
+
+    <section id="fixtures" class="wrap section">
+      <div class="section-head">
+        <div>
+          <h2>Test fixtures</h2>
+          <p>Choose a file to test a validator or viewer. All five foxes fit the open plaza. The lantern fits Mosswood’s <code>garden_furniture</code> budget.</p>
+        </div>
+      </div>
+      <table>
+        <caption class="sr">Downloadable models, manifests, validation reports and creator resources</caption>
+        <thead><tr><th>Download</th><th>Example</th><th>What to check</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="examples/fox.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox.glb</a></th>
+            <td>Faceted 3D</td><td>1,534 triangles · 64 × 64 px</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/fox-cel.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox-cel.glb</a></th>
+            <td>Cel ink</td><td>4,478 triangles · 512 × 512 px, unlit</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/fox-toy.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox-toy.glb</a></th>
+            <td>Plastic toy</td><td>2,320 triangles · 256 × 256 px</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/fox-heroic.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox-heroic.glb</a></th>
+            <td>Action PBR</td><td>5,104 triangles · 512 × 512 px color, 256 × 256 px material map</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/fox-voxel.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox-voxel.glb</a></th>
+            <td>Voxel</td><td>588 triangles · 64 × 64 px, nearest sampling</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/lantern.glb" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>lantern.glb</a></th>
+            <td>Path lantern</td><td>1,328 triangles · 256 × 256 px · 1.14 m tall</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/open-plaza.worldfile.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>open-plaza.worldfile.json</a></th>
+            <td>Open plaza</td><td>Avatar with optional clips</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/ps1-surreal.worldfile.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ps1-surreal.worldfile.json</a></th>
+            <td>Hex Bump</td><td>Enforced 2,000-triangle profile with a quirk ritual</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/static-only.worldfile.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>static-only.worldfile.json</a></th>
+            <td>Mosswood Village</td><td>Four asset IDs, two prop budgets, no endpoints</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/daily-runway.worldfile.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>daily-runway.worldfile.json</a></th>
+            <td>Daily runway</td><td>Snapshot with a show and matching prompt</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/validate-error-422.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>validate-error-422.json</a></th>
+            <td>422 · Grounding</td><td>Raise the model by 0.42 m</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/validate-triangles-422.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>validate-triangles-422.json</a></th>
+            <td>422 · Triangles</td><td>18,420 triangles against a 10,000 cap</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/validate-texture-422.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>validate-texture-422.json</a></th>
+            <td>422 · Texture size</td><td>2,048 px edge against a 1,024 px cap</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/validate-ok-200.json" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>validate-ok-200.json</a></th>
+            <td>200 · Valid</td><td>An extra clip named “Walk” was stripped</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/fox-sheet.webp" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>fox-sheet.webp</a></th>
+            <td>Studio contact sheet</td><td>Four views and two animation frames · 768 × 1152&nbsp;px</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="examples/prompt.txt" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>prompt.txt</a></th>
+            <td>Annotated agent prompt</td><td>Choose a manifest and asset ID, then build and check a GLB</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="28" height="30" alt="">Worldfile</a>
+    <span>Experimental draft · v0.1.0</span>
+    <nav aria-label="Resources">
+      <a href="specification.html">Specification</a>
+      <a href="examples.html#fixtures">Test fixtures</a>
+      <a href="why.html">Why Worldfile</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/issues">Propose a change ↗</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/blob/main/LICENSE">MIT License ↗</a>
+    </nav>
+  </footer>
+  <span class="sr" id="feedback" role="status" aria-atomic="true"></span>
+</body>
+</html>

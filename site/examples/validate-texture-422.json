@@ -1,0 +1,30 @@
+{
+  "asset": "avatar",
+  "valid": false,
+  "errors": [
+    {
+      "code": "MAX_TEXTURE_DIMENSION_EXCEEDED",
+      "actual": 2048,
+      "limit": 1024,
+      "message": "Measured 2,048 texture dimension (max 1,024). Resize this texture."
+    }
+  ],
+  "warnings": [],
+  "stats": {
+    "bytes": 4656,
+    "triangles": 0,
+    "vertices": 0,
+    "meshes": 0,
+    "primitives": 0,
+    "nodes": 0,
+    "materials": 0,
+    "bones": 0,
+    "textures": 1,
+    "maxTextureDim": 0,
+    "texturePixels": 0,
+    "clips": []
+  },
+  "ok": false,
+  "status": "rejected_validation",
+  "submissionId": "sub_f0cc4dd8-e82a-4f30-af6c-308ec820abe0"
+}

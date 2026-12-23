@@ -1,0 +1,141 @@
+{
+  "worldfile_version": "0.1.0",
+  "world": {
+    "name": "Mosswood Village",
+    "description": "A hillside village of tiny cottages, lantern-lit gardens and neighbors. The game animates villagers from their resting poses.",
+    "projection": "isometric",
+    "aesthetic_guidance": "Use warm wood, glazed green roofs and sturdy hand-painted shapes that read from above.",
+    "content_policy": "Family friendly. No graphic violence, nudity, hate symbols, advertising or flashing effects.",
+    "style": {
+      "palette": [
+        "#386c59",
+        "#e5a853",
+        "#f8e6bd",
+        "#694338",
+        "#a44836"
+      ],
+      "lighting": "Soft afternoon sun and cool shadows.",
+      "shading": "Matte painted wood and glazed ceramic accents.",
+      "texel_density_px_per_m": 128
+    }
+  },
+  "technical": {
+    "format": "glb",
+    "gltf_version": "2.0",
+    "coordinate_system": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "meters"
+    },
+    "allowed_extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_mesh_quantization",
+      "KHR_materials_unlit",
+      "KHR_texture_transform",
+      "EXT_meshopt_compression",
+      "EXT_texture_webp"
+    ],
+    "texture_filtering": "linear"
+  },
+  "assets": {
+    "avatar": {
+      "kind": "avatar",
+      "placement": {
+        "type": "floor",
+        "ground_min_y": 0,
+        "ground_tolerance_m": 0.05,
+        "horizontal_center_tolerance_m": 0.25
+      },
+      "bounds_m": {
+        "min_width_x": 0.2,
+        "max_width_x": 1.4,
+        "min_height_y": 0.25,
+        "max_height_y": 2.2,
+        "min_depth_z": 0.2,
+        "max_depth_z": 1.4
+      },
+      "budgets": {
+        "max_file_bytes": 2097152,
+        "max_triangles": 4000,
+        "max_vertices": 6000,
+        "max_meshes": 16,
+        "max_primitives": 24,
+        "max_nodes": 128,
+        "max_materials": 8,
+        "max_bones": 48,
+        "max_textures": 4,
+        "max_texture_dimension": 256,
+        "max_total_texture_pixels": 262144,
+        "max_emissive_factor": 1.5
+      },
+      "rig": {
+        "required": false,
+        "type": "gltf_skin",
+        "joint_layout": "free"
+      },
+      "animations": {
+        "required": false,
+        "uploaded_clips": "strip",
+        "supported_clips": [],
+        "max_clips": 0,
+        "fallback_behavior": "procedural_waddle_jump"
+      },
+      "description": "Villagers and visitors.",
+      "aesthetic_guidance": "Give each villager a hobby that reads in the resting pose."
+    },
+    "garden_furniture": {
+      "kind": "prop",
+      "description": "Garden lanterns, benches and planters placed on level paths.",
+      "aesthetic_guidance": "Echo the cottage rooflines. Keep the broadest shapes legible from the village camera.",
+      "placement": {
+        "type": "floor",
+        "ground_min_y": 0,
+        "ground_tolerance_m": 0.02,
+        "horizontal_center_tolerance_m": 0.05
+      },
+      "bounds_m": {
+        "max_width_x": 2.5,
+        "max_height_y": 1.8,
+        "max_depth_z": 1.5
+      },
+      "budgets": {
+        "max_file_bytes": 524288,
+        "max_triangles": 1500,
+        "max_texture_dimension": 256,
+        "max_total_texture_pixels": 131072,
+        "max_emissive_factor": 1.5
+      }
+    },
+    "handheld": {
+      "kind": "prop",
+      "description": "A small gift or tool carried by a villager. Put the origin at the grip.",
+      "placement": {
+        "type": "free"
+      },
+      "bounds_m": {
+        "max_height_y": 0.5
+      },
+      "budgets": {
+        "max_file_bytes": 131072,
+        "max_triangles": 500,
+        "max_texture_dimension": 128,
+        "max_total_texture_pixels": 16384
+      }
+    },
+    "cottage": {
+      "kind": "structure",
+      "description": "Houses and shops for the hillside. Face the entrance toward +Z.",
+      "placement": {
+        "type": "floor",
+        "ground_min_y": 0,
+        "ground_tolerance_m": 0.05
+      },
+      "budgets": {
+        "max_file_bytes": 4194304,
+        "max_triangles": 15000,
+        "max_texture_dimension": 1024,
+        "max_total_texture_pixels": 2097152
+      }
+    }
+  }
+}

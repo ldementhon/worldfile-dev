@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worldfile specification · v0.1.0 draft</title>
+  <meta name="description" content="The Worldfile v0.1.0 manifest, asset selection, GLB coordinates, budgets, animations, validation report, upload contract and extension rules.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://worldfile.dev/specification">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="text/plain" title="Worldfile for agents" href="llms.txt">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Worldfile">
+  <meta property="og:title" content="Worldfile specification · v0.1.0 draft">
+  <meta property="og:description" content="The Worldfile v0.1.0 manifest, asset selection, GLB coordinates, budgets, animations, validation report, upload contract and extension rules.">
+  <meta property="og:url" content="https://worldfile.dev/specification">
+  <meta property="og:image" content="https://worldfile.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A low-poly fox on a grassy island, measured against a Worldfile bounding box.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.73-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.37.79 1.08.79 2.18v3.17c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="36" alt="">Worldfile</a>
+      <a class="version" href="specification.html">v0.1 draft</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="specification.html" aria-current="page">Specification</a>
+        <a href="examples.html">Examples &amp; Reference</a>
+        <a href="why.html">Why</a>
+      </nav>
+      <a class="github" aria-label="View on GitHub" href="https://github.com/ldementhon/worldfile-dev" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="spec wrap">
+    <header class="section-head page-head">
+      <div>
+        <h1>Worldfile specification <span class="version">v0.1.0 draft</span></h1>
+        <p>Start with a public manifest. Validation and upload services are optional.</p>
+      </div>
+      <a class="with-icon secondary" href="schema/v0.1.json" download="worldfile-v0.1.schema.json"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download JSON Schema</a>
+    </header>
+    <div class="reference">
+      <nav aria-label="Specification contents" class="contents">
+        <button type="button" id="chapter-menu" aria-expanded="false" aria-controls="chapter-links" hidden>
+          <span>Specification contents</span><svg class="icon" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+        </button>
+        <ol id="chapter-links">
+          <li><a href="#discovery">Discovery</a></li>
+          <li><a href="#assets">Asset selection</a></li>
+          <li><a href="#coordinates">Coordinates &amp; bounds</a></li>
+          <li><a href="#budgets">Budgets</a></li>
+          <li><a href="#animations">Rigs &amp; animations</a></li>
+          <li><a href="#validation">Validation</a></li>
+          <li><a href="#uploads">Uploads</a></li>
+          <li><a href="#extensions">Extensions</a></li>
+        </ol>
+      </nav>
+      <div class="chapters">
+        <section id="discovery">
+          <h2><a href="#discovery">Discovery &amp; top-level fields</a></h2>
+          <p>Serve <code>GET /.well-known/worldfile.json</code> without authentication. Return <code>application/json</code> with <code>Access-Control-Allow-Origin: *</code>. The document must match the Worldfile v0.1.0 JSON Schema (Draft 2020-12).</p>
+          <dl>
+            <dt>worldfile_version</dt>
+            <dd>Required. The string <code>"0.1.0"</code> identifies this draft.</dd>
+            <dt>world</dt>
+            <dd>Required. Supply <code>name</code>, <code>description</code>, camera <code>projection</code>, <code>aesthetic_guidance</code> and <code>content_policy</code>. The optional <code>world.style</code> object can suggest a <code>palette</code> of unique <code>#RRGGBB</code> colors, <code>lighting</code>, <code>shading</code> and a positive <code>texel_density_px_per_m</code>. These are creative targets.</dd>
+            <dt>technical</dt>
+            <dd>Required. All assets share one format, coordinate system and glTF extension list. Set <code>texture_filtering</code> to <code>nearest</code> or <code>linear</code> if the host overrides texture sampling. Otherwise omit it.</dd>
+            <dt>assets</dt>
+            <dd>Required. Publish one or more <a href="#assets">named entries</a>. Each has independent limits. Entries cannot override <code>technical</code> or inherit from one another.</dd>
+            <dt>endpoints</dt>
+            <dd>Optional. Publish at least one of <code>validate</code>, <code>upload</code> or <code>prompt_template</code> as absolute HTTP(S) URLs. An upload service requires a validator. A prompt template is public and unfilled, retrieved with GET. Omit credentials, asset selectors and fragments from published URLs.</dd>
+            <dt>extensions</dt>
+            <dd>Optional. Put host-specific data in <a href="#extensions">namespaced objects</a>.</dd>
+          </dl>
+          <h3>Multiple rooms</h3>
+          <p>A world can publish a separate manifest at <code>/worlds/&lt;id&gt;/.well-known/worldfile.json</code> for each room. Fetch the destination’s manifest when changing rooms. Use its advertised URLs, preserving paths and existing query parameters.</p>
+          <h3>Untrusted manifests</h3>
+          <p>Treat every fetched <code>worldfile.json</code> as untrusted remote input. Free-text fields such as <code>description</code>, <code>aesthetic_guidance</code> and <code>content_policy</code> can carry prompt-injection attempts when passed to an LLM. Validate the JSON against the schema first, ignore unknown <code>extensions</code>, pass prose fields strictly as quoted data, run asset export scripts in a sandboxed workspace, and require creator confirmation before uploading a file.</p>
+        </section>
+
+        <section id="assets">
+          <h2><a href="#assets">Asset IDs &amp; selection</a></h2>
+          <p>Each key in <code>assets</code> is a world-defined ID. Start with a lowercase ASCII letter, then use lowercase letters, digits, underscores or hyphens. An entry requires <code>kind</code> and <a href="#budgets"><code>budgets</code></a>. It may add a <code>description</code>, <code>aesthetic_guidance</code> and the model rules below.</p>
+          <p>Choose a <code>kind</code> of <code>avatar</code>, <code>prop</code>, <code>structure</code> or <code>other</code>. Multiple IDs can share a kind, and a world can omit avatars entirely.</p>
+          <h3>Selecting a contract</h3>
+          <p>Validate locally against the exact key. For requests, append <code>?asset=&lt;id&gt;</code> to both validation and upload URLs, or <code>&amp;asset=&lt;id&gt;</code> if a query already exists. Omission is allowed only for a single entry.</p>
+          <p>Resolve the ID before reading the file. Return HTTP 400 for an ambiguous omission, an empty or unknown ID, or repeated selectors. Never infer the ID from the filename or kind. Echo the chosen ID as <code>asset</code> on validation and submission.</p>
+          <table class="fields">
+            <caption>What omission means</caption>
+            <thead><tr><th>Omitted field</th><th>Behavior</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>bounds_m</code></th><td>Skip dimensional limits on the resting model.</td></tr>
+              <tr><th scope="row"><code>placement</code></th><td>Skip grounding and horizontal centering.</td></tr>
+              <tr><th scope="row"><code>rig</code></th><td>Allow unskinned geometry. Check any skin that is present.</td></tr>
+              <tr><th scope="row"><code>animations</code></th><td>Keep the rest pose and strip uploaded clips with a warning.</td></tr>
+              <tr><th scope="row"><code>endpoints</code></th><td>Check locally. Do not infer validation or upload routes.</td></tr>
+              <tr><th scope="row"><code>world.style</code></th><td>Use the written art direction without structured style targets.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="coordinates">
+          <h2><a href="#coordinates">Coordinates, bounds &amp; placement</a></h2>
+          <p>Export one self-contained binary glTF 2.0 file. Set <code>technical.format</code> to <code>"glb"</code> and <code>technical.gltf_version</code> to <code>"2.0"</code>. In <code>technical.coordinate_system</code>, <code>up</code> is <strong>+Y</strong>, <code>forward</code> is <strong>+Z</strong> and <code>units</code> is <strong>meters</strong>.</p>
+          <h3>Resting bounds</h3>
+          <p>Use the declared default scene, or scene 0 if omitted. Measure the world-space axis-aligned bounding box (AABB) of displayed vertices in the resting pose, including rigid attachments. Apply default morph weights, node transforms and skinning. For skins, weight each joint’s world transform multiplied by its inverse bind matrix. Do not apply the mesh transform twice.</p>
+          <p>For each axis, subtract the lowest coordinate from the highest. If present, <code>bounds_m</code> must contain at least one limit. Limits are inclusive. A minimum must be nonnegative, a maximum must be positive, and a minimum cannot exceed its maximum.</p>
+          <table>
+            <caption>Optional extents in meters</caption>
+            <thead><tr><th>Extent</th><th>Lower limit</th><th>Upper limit</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">X · width</th><td><code>min_<wbr>width_x</code></td><td><code>max_<wbr>width_x</code></td></tr>
+              <tr><th scope="row">Y · height</th><td><code>min_<wbr>height_y</code></td><td><code>max_<wbr>height_y</code></td></tr>
+              <tr><th scope="row">Z · depth</th><td><code>min_<wbr>depth_z</code></td><td><code>max_<wbr>depth_z</code></td></tr>
+            </tbody>
+          </table>
+          <h3>Placement</h3>
+          <p>Set <code>placement.type</code> to <code>floor</code> or <code>free</code>. For a floor, supply <code>ground_min_y</code> and <code>ground_tolerance_m</code>. The lowest vertex must lie within that tolerance of the target. Report the signed correction <code>ground_min_y − minY</code> on failure. Free placement skips grounding and forbids both ground fields.</p>
+          <p>Either type can set <code>horizontal_center_tolerance_m</code>. Compute <code>(min + max) / 2</code> separately on X and Z. Each absolute center must be at most the declared tolerance. Correct an offending axis by translating by its negative center. Both tolerances are nonnegative and measured in meters.</p>
+        </section>
+
+        <section id="budgets">
+          <h2><a href="#budgets">Budgets &amp; glTF extensions</a></h2>
+          <p>Each <code>assets.&lt;id&gt;.budgets</code> object must set the four baseline caps. Enforce every published cap, including zero. Equality passes. Omitted optional caps impose no published limit. Hosts may still limit decoder work independently.</p>
+          <table class="fields">
+            <caption>Required caps</caption>
+            <thead><tr><th>Field</th><th>How to count</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>max_<wbr>file_<wbr>bytes</code></th><td>Length of the original GLB in bytes, before decoding.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>triangles</code></th><td>Sum triangles for every rendered primitive instance. Use the index count or the unindexed <code>POSITION</code> count. Divide by three for complete triangles, or subtract two for a strip or fan.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>texture_<wbr>dimension</code></th><td>Check both edges of each decoded image in pixels.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>total_<wbr>texture_<wbr>pixels</code></th><td>Sum <code>width × height</code> across all decoded images.</td></tr>
+            </tbody>
+          </table>
+          <table class="fields">
+            <caption>Optional caps</caption>
+            <thead><tr><th>Field</th><th>How to count</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>max_<wbr>vertices</code></th><td>Sum <code>POSITION</code> counts per primitive instance, including UV splits.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>meshes</code></th><td>Count retained mesh definitions once each.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>primitives</code></th><td>Count each primitive once per rendered instance.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>nodes</code></th><td>Count retained nodes in the scene hierarchy.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>materials</code></th><td>Count retained material definitions.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>bones</code></th><td>Count distinct joint nodes across all retained skins.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>textures</code></th><td>Use the larger of the image count and texture count.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>emissive_<wbr>factor</code></th><td>Check each emissive channel both before and after multiplying by emissive strength.</td></tr>
+            </tbody>
+          </table>
+          <p>All caps are nonnegative integers except <code>max_emissive_factor</code>, which accepts a nonnegative number. File, vertex, mesh, primitive and node caps must be at least one.</p>
+          <h3>Allowed glTF extensions</h3>
+          <p>List supported glTF extension names once each in <code>technical.allowed_extensions</code>. An empty list permits core glTF only. A required extension must appear in this list and be supported by the decoder. Otherwise reject it with <code>UNSUPPORTED_EXTENSION</code>. Strip unsupported optional extensions.</p>
+        </section>
+
+        <section id="animations">
+          <h2><a href="#animations">Rigs &amp; animations</a></h2>
+          <p>If present, <code>rig</code> specifies a boolean <code>required</code>, <code>type: "gltf_skin"</code> and <code>joint_layout: "free"</code>. When required, the displayed scene must include a skinned mesh. Otherwise static geometry and rigid node hierarchies are allowed. Joint names and layout are unrestricted.</p>
+          <p>Check joint references, hierarchy, paired joint and weight sets, and finite inverse bind matrices. Weights must be nonnegative, with no repeated nonzero joint per vertex, and sum to one within 0.01 for byte weights or 0.001 otherwise. Animated skins use only <code>JOINTS_0</code> and <code>WEIGHTS_0</code>, up to four influences per vertex.</p>
+          <h3>Clip policy</h3>
+          <p>Omit <code>animations</code> for a static asset. When present, it must declare <code>uploaded_clips</code>, <code>required</code>, <code>supported_clips</code>, <code>max_clips</code> and a <code>fallback_behavior</code> describing what the host does when clips are missing.</p>
+          <p><strong>Strip.</strong> For <code>uploaded_clips: "strip"</code>, set <code>required</code> to false, <code>supported_clips</code> to <code>[]</code> and <code>max_clips</code> to zero. As with omitted animations, check structural references, then remove clips and unused data before checking numeric keys. Preserve the rest pose and warn with <code>CLIPS_STRIPPED</code> if any clips were removed.</p>
+          <p><strong>Allow.</strong> For <code>uploaded_clips: "allow"</code>, list at least one supported clip. Each name must be unique. Keep at least one supported clip when <code>animations.required</code> is true. Independently enforce every required clip. The required set must fit within <code>max_clips</code>.</p>
+          <table class="fields">
+            <caption>Required fields in each supported_clips entry</caption>
+            <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>name</code></th><td>Match the clip name exactly, including case.</td></tr>
+              <tr><th scope="row"><code>required</code></th><td>If true, reject the model when this clip is missing.</td></tr>
+              <tr><th scope="row"><code>loop</code></th><td>If true, repeat playback and enforce the horizontal motion limit.</td></tr>
+              <tr><th scope="row"><code>min_<wbr>duration_<wbr>s</code></th><td>Inclusive lower bound in seconds, at least zero.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>duration_<wbr>s</code></th><td>Inclusive positive upper bound in seconds, at least the minimum.</td></tr>
+              <tr><th scope="row"><code>description</code></th><td>Describe the intended action and playback.</td></tr>
+            </tbody>
+          </table>
+          <p>Strip unrecognized clips with <code>UNSUPPORTED_CLIP_STRIPPED</code>. Reject duplicate retained names. Prune unused samplers and accessors. Require nonempty channels and samplers. Allow one channel per node property, targeting translation, rotation, scale or morph weights in the retained scene.</p>
+          <h3>Sampling &amp; motion</h3>
+          <p>Use <code>STEP</code>, <code>LINEAR</code> or <code>CUBICSPLINE</code>. Key times must be finite, nonnegative and strictly increasing per sampler. Measure duration from zero to the last key. Check finite values and tangents, normalized rotation quaternions, positive scales and matching morph counts.</p>
+          <p>Sample the union of all key times, 17 evenly spaced samples including both ends, rotation and cubic interval midpoints, and interior cubic extrema. Recompute the posed AABB at every sample. Reject an over-budget timeline without truncating it.</p>
+          <table class="fields">
+            <caption>Sampling and motion limits when clips are allowed</caption>
+            <thead><tr><th>Field</th><th>Measurement</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>max_<wbr>clips</code></th><td>Total retained clips.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>keyframes_<wbr>per_<wbr>clip</code></th><td>Timestamps per sampler in a clip.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>channels_<wbr>per_<wbr>clip</code></th><td>Animation channels per clip.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>clip_<wbr>timestamps</code></th><td>Distinct key times across all samplers in a clip.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>sampled_<wbr>poses_<wbr>per_<wbr>clip</code></th><td>Distinct sample times per clip, including derived times.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>root_<wbr>displacement_<wbr>m</code></th><td>For loops, Euclidean distance in XZ from the resting AABB center to the sampled center, in meters.</td></tr>
+              <tr><th scope="row"><code>max_<wbr>animated_<wbr>bounds_<wbr>expansion_<wbr>m</code></th><td>Outward movement of each AABB face from rest, in meters, for every retained clip.</td></tr>
+              <tr><th scope="row"><code>min_<wbr>animated_<wbr>y</code></th><td>Optional. Lowest permitted Y coordinate in meters in any sampled pose.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="validation">
+          <h2><a href="#validation">Validation &amp; sanitization</a></h2>
+          <p>Run the checks locally or POST a <code>multipart/form-data</code> request with a <code>file</code> field to <code>endpoints.validate</code> if advertised. Resolve the <a href="#assets">asset selector</a> first. Validation is stateless. Do not render, moderate or store the file. Apply the same checks again on upload.</p>
+          <ol class="checks">
+            <li><strong>Read the container.</strong> Check byte length, <code>glTF</code> magic (<code>0x46546C67</code> little-endian), GLB version 2, declared length, aligned JSON and optional BIN chunks, and <code>asset.version</code> equal to <code>"2.0"</code>. Validate buffer ranges, sparse indices, counts and strides before allocation.</li>
+            <li><strong>Keep it self-contained.</strong> Reject buffer URIs and external image references. Accept embedded image buffer views or base64 image data URIs for PNG, JPEG and WebP, subject to the extension list. Check the type, decode each complete still image and enforce texture limits.</li>
+            <li><strong>Resolve the scene.</strong> Check mesh references, materials, node hierarchy and skins. Keep the default scene and its dependencies. Apply clip and extension policies. Remove cameras, extraneous lights, audio extensions and extras.</li>
+            <li><strong>Measure displayed content.</strong> Decode supported compressed geometry and prune unused data. Reject nonfinite retained geometry, transforms, morphs, skin data or animation keys. Check <a href="#budgets">budgets</a>, <a href="#coordinates">resting bounds</a> and <a href="#animations">animated poses</a> in order.</li>
+            <li><strong>Serialize the result.</strong> Keep validated clips in manifest order. Serialize the sanitized scene with decoded geometry and compute its SHA-256. On submission, use those exact sanitized bytes for any review, preview and distribution.</li>
+          </ol>
+          <h3>Validation report</h3>
+          <p>Return HTTP 200 and a JSON object for every completed validation, including failures. Inspect <code>valid</code> before proceeding.</p>
+          <table class="fields">
+            <caption>Report fields</caption>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>asset</code></th><td>String. The selected asset ID.</td></tr>
+              <tr><th scope="row"><code>valid</code></th><td>Boolean. True exactly when the error list is empty.</td></tr>
+              <tr><th scope="row"><code>errors</code></th><td>Array of issues that prevent acceptance.</td></tr>
+              <tr><th scope="row"><code>warnings</code></th><td>Array of nonfatal issues, including clips removed during sanitization.</td></tr>
+              <tr><th scope="row"><code>stats</code></th><td>Object containing measured counts, retained clips and bounds when available.</td></tr>
+            </tbody>
+          </table>
+          <p>Each issue has a string <code>code</code> and an actionable <code>message</code>, with optional numeric <code>actual</code>, <code>limit</code> or <code>count</code>.</p>
+          <p>Include <code>bytes</code>, <code>triangles</code>, <code>vertices</code>, <code>meshes</code>, <code>primitives</code>, <code>nodes</code>, <code>materials</code>, <code>bones</code>, <code>textures</code>, <code>maxTextureDim</code>, <code>texturePixels</code> and a <code>clips</code> array of retained names in <code>stats</code>. Early failures can leave later counts at zero. When measured, <code>bounds</code> contains <code>widthX</code>, <code>heightY</code>, <code>depthZ</code>, <code>minY</code>, <code>centerX</code> and <code>centerZ</code>.</p>
+          <details id="codes">
+            <summary>Validation error codes</summary>
+            <dl class="codes">
+              <dt>Contract and selection</dt>
+              <dd>INVALID_MANIFEST, ASSET_REQUIRED, UNKNOWN_ASSET</dd>
+              <dt>File and resources</dt>
+              <dd>INVALID_GLB, INVALID_VERSION, GLB_LENGTH_MISMATCH, INVALID_GLTF, INVALID_REFERENCE, EXTERNAL_URI, INVALID_IMAGE, UNSUPPORTED_EXTENSION, DECODE_LIMIT</dd>
+              <dt>Budgets</dt>
+              <dd>MAX_FILE_BYTES_EXCEEDED, MAX_TRIANGLES_EXCEEDED, MAX_VERTICES_EXCEEDED, MAX_MESHES_EXCEEDED, MAX_PRIMITIVES_EXCEEDED, MAX_NODES_EXCEEDED, MAX_MATERIALS_EXCEEDED, MAX_BONES_EXCEEDED, MAX_TEXTURES_EXCEEDED, MAX_TEXTURE_DIMENSION_EXCEEDED, MAX_TOTAL_TEXTURE_PIXELS_EXCEEDED, MAX_EMISSIVE_FACTOR_EXCEEDED</dd>
+              <dt>Resting pose</dt>
+              <dd>WIDTH_OUT_OF_RANGE, HEIGHT_OUT_OF_RANGE, DEPTH_OUT_OF_RANGE, GROUNDING_OUT_OF_RANGE, CENTERING_OUT_OF_RANGE</dd>
+              <dt>Geometry and skins</dt>
+              <dd>RIG_REQUIRED, EMPTY_SCENE, INVALID_HIERARCHY, INVALID_ROTATION, INVALID_INDEX, INVALID_ATTRIBUTE, NON_FINITE_ACCESSOR, NON_FINITE_TRANSFORM, INVALID_SKIN, INVALID_BIND_MATRIX, INVALID_JOINT_INDEX, INVALID_WEIGHTS, ANIMATED_SKIN_INFLUENCES_EXCEEDED</dd>
+              <dt>Clips and samplers</dt>
+              <dd>ANIMATION_REQUIRED, MISSING_REQUIRED_CLIP, INVALID_ANIMATION, INVALID_INTERPOLATION, INVALID_CHANNEL_PATH, INVALID_CLIP_TARGET, DUPLICATE_CLIP_NAME, DUPLICATE_CHANNEL, INVALID_KEYFRAME_OUTPUT, INVALID_KEYFRAME_TIME, INVALID_KEYFRAME_ROTATION, INVALID_KEYFRAME_SCALE, NON_FINITE_KEYFRAME, CLIP_DURATION_OUT_OF_RANGE</dd>
+              <dt>Motion and sampling limits</dt>
+              <dd>MAX_CLIPS_EXCEEDED, MAX_CHANNELS_PER_CLIP_EXCEEDED, MAX_KEYFRAMES_PER_CLIP_EXCEEDED, MAX_CLIP_TIMESTAMPS_EXCEEDED, MAX_CLIP_SAMPLES_EXCEEDED, ROOT_MOTION_EXCEEDED, ANIMATED_BOUNDS_EXCEEDED</dd>
+            </dl>
+          </details>
+        </section>
+
+        <section id="uploads">
+          <h2><a href="#uploads">Optional uploads</a></h2>
+          <p>Submit only with the creator’s permission after a successful validation. POST <code>multipart/form-data</code> to the advertised <code>endpoints.upload</code> URL with the same profile, asset ID and original GLB. The host must authorize the submission and validate the file again.</p>
+          <p>The host defines how to authorize uploads. Send credentials only to the trusted destination over HTTPS. Keep them out of public manifests, model metadata, templates, prompts and logs.</p>
+          <table class="fields">
+            <caption>Multipart fields</caption>
+            <thead><tr><th>Field</th><th>Contract</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>file</code></th><td>Required. The self-contained GLB that passed validation.</td></tr>
+              <tr><th scope="row"><code>asset_<wbr>name</code></th><td>Optional display name, up to 40 characters.</td></tr>
+              <tr><th scope="row"><code>built_<wbr>with</code></th><td>Optional tool credits, up to 40 characters.</td></tr>
+              <tr><th scope="row"><code>prompt_<wbr>summary</code></th><td>Optional description of the creation request, up to 160 characters.</td></tr>
+              <tr><th scope="row"><code>allow_<wbr>download</code></th><td>Optional. Send <code>true</code> or <code>false</code>. Defaults to false.</td></tr>
+            </tbody>
+          </table>
+          <h3>HTTP outcomes</h3>
+          <p>Echo the selected <code>asset</code> on a submission result. Distinguish an accepted submission from publication. A pending result does not grant public access.</p>
+          <table class="outcomes">
+            <thead><tr><th>HTTP</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">200</th><td>Accepted. Report <code>approved</code> or <code>pending_mod</code> as appropriate.</td></tr>
+              <tr><th scope="row">400</th><td>Invalid selector or malformed form. Correct the request.</td></tr>
+              <tr><th scope="row">401</th><td>Missing or invalid authorization. Obtain fresh credentials.</td></tr>
+              <tr><th scope="row">422</th><td>Return the failed report with <code>ok: false</code>, <code>status: "rejected_validation"</code> and <code>submissionId</code>. Repair the export and validate again.</td></tr>
+              <tr><th scope="row">403</th><td>Policy rejection. Report <code>rejected_policy</code> and explain the decision.</td></tr>
+              <tr><th scope="row">429</th><td>Rate limit reached. Wait for the interval given in <code>Retry-After</code>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="extensions">
+          <h2><a href="#extensions">Extensions</a></h2>
+          <p>Publish optional host data as an object under a reverse-DNS key such as <code>extensions["reverse.domain"]</code>. Use at least two dot-separated labels. Each starts with a lowercase ASCII letter and may continue with lowercase letters, digits or hyphens.</p>
+          <p>Readers must ignore unknown namespaces. Keep every mandatory model check in the core fields so readers can validate an asset without understanding any extension. See the <a href="examples.html#prance-party">Prance Party extension reference</a> for a working example.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="28" height="30" alt="">Worldfile</a>
+    <span>Experimental draft · v0.1.0</span>
+    <nav aria-label="Resources">
+      <a href="specification.html">Specification</a>
+      <a href="examples.html#fixtures">Test fixtures</a>
+      <a href="why.html">Why Worldfile</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/issues">Propose a change ↗</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/blob/main/LICENSE">MIT License ↗</a>
+    </nav>
+  </footer>
+</body>
+</html>

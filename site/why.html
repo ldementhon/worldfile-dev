@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why I made Worldfile · Worldfile</title>
+  <meta name="description" content="I’d like to bring my avatar with me from one 3D world to another and have it look like it belongs in each one. Sort of like a 3D Gravatar.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://worldfile.dev/why">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="text/plain" title="Worldfile for agents" href="llms.txt">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Worldfile">
+  <meta property="og:title" content="Why I made Worldfile · Worldfile">
+  <meta property="og:description" content="I’d like to bring my avatar with me from one 3D world to another and have it look like it belongs in each one. Sort of like a 3D Gravatar.">
+  <meta property="og:url" content="https://worldfile.dev/why">
+  <meta property="og:image" content="https://worldfile.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A low-poly fox on a grassy island, measured against a Worldfile bounding box.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="app.js" defer></script>
+  <script src="showcase.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.73-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.37.79 1.08.79 2.18v3.17c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="36" alt="">Worldfile</a>
+      <a class="version" href="specification.html">v0.1 draft</a>
+      <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="specification.html">Specification</a>
+        <a href="examples.html">Examples &amp; Reference</a>
+        <a href="why.html" aria-current="page">Why</a>
+      </nav>
+      <a class="github" aria-label="View on GitHub" href="https://github.com/ldementhon/worldfile-dev" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="essay">
+      <header class="page-head">
+        <h1>Why I made Worldfile</h1>
+        <p class="meta">Dev note · Draft</p>
+      </header>
+
+      <p>The latest Astra and Claude models are surprisingly good at making 3D models. It was pretty shocking to me just how good, especially after spending many hours playing with image-to-3D models like <a href="https://microsoft.github.io/TRELLIS/">Trellis</a> just a couple months ago. They’re also much easier to iterate on (you can just ask them to make the feet a little bigger without the rest of the character mutating). So with a bit of back and forth, you can get some pretty decent-looking textured, rigged, and animated models.</p>
+
+      <p>This got me thinking about things like:</p>
+      <ul class="checks">
+        <li>Now generating content for the metaverse will be super accessible!</li>
+        <li>Wait, is there a compelling reason to join a metaverse?</li>
+        <li>Not really. I guess just talking to strangers.</li>
+      </ul>
+
+      <p>It seems like Epic and Roblox figured out that a VRChat-style chat room only appeals to a relatively small group of people, so they’re all in on games. I thought Meta had shut down Horizon Worlds, but apparently they <a href="https://arstechnica.com/gadgets/2026/03/at-the-last-minute-meta-decides-not-to-kill-horizon-worlds-vr-after-all/">almost shut down the VR part</a> and then changed their minds.</p>
+
+      <p>Anyways, I think it’d be unfortunate if a would-be metaverse ended up being any less open than the early internet. If you make a game and I make a game, it’d be nice if I could wander over to yours without either of us having to build our games inside of Roblox.</p>
+
+      <p>So here’s this idea of a “world file.” I think it’d be cool if I could join arbitrary 3D worlds with my own assets. Like if I’m particularly attached to my avatar, I’d like to be able to bring it with me wherever I go, sort of like a 3D Gravatar.</p>
+
+      <p id="universes">But I’d also like my avatar to change to blend in with the aesthetic of whatever world I’m joining. It’s sort of like that TV/movie trope where the characters jump into a different universe and suddenly look completely different, but you can still tell who’s who. <sup><a href="#family-guy">[1]</a> <a href="#simpsons">[2]</a> <a href="#doctor-strange">[3]</a></sup></p>
+
+      <figure class="crossing">
+        <div class="lineup">
+          <img src="fox-worlds-strip.webp" width="2600" height="580" alt="The same fox in five different styles, still wearing his blue scarf.">
+        </div>
+        <button class="stage" type="button" hidden aria-label="Pause fox animation"
+                data-models="examples/fox.glb examples/fox-cel.glb examples/fox-toy.glb examples/fox-heroic.glb examples/fox-voxel.glb">
+          <span class="terrain"></span>
+          <canvas aria-hidden="true"></canvas>
+          <span class="seam"></span>
+          <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+        </button>
+      </figure>
+
+      <p>So this is an attempt to add a little structure to what could be a decentralized metaverse, if something like that ever catches on. In the meantime, I made a toy site called <a href="https://prance.party">Prance Party</a> (read: a tag team of Astra and Gemini Neon made a toy site called Prance Party while I sat and watched) where the worldfile is a key part of the game. It’s sort of like the Roblox game <em>Dress to Impress</em>, but there’s a daily contest and a rotating worldfile sets the boundaries for what you can make.</p>
+
+      <p>It’s also worth mentioning that pretty much everything here other than my rough edits on this writeup is LLM-generated. I tried to tease the slop out of everything else, but my slop-sense might be pretty desensitized at this point. Who knows.</p>
+
+      <h2>What’s in a worldfile?</h2>
+      <p>Say I want to bring the fox from above into your game. Before an agent can do a decent job of rebuilding him, it needs to know a bunch of stuff that’s easy to forget until you import the model and he’s facing backwards, floating a foot off the ground, and eating half your polygon budget.</p>
+
+      <p>That includes how tall a character should be in your world (actual fox height, or standing upright at eye level), whether the lowest vertex needs to rest on <code>y = 0</code> so his feet don’t float or clip into the floor, and whether I need to animate a walk cycle or your game handles that procedurally.</p>
+
+      <p>The idea is you stick a JSON file at <code>/.well-known/worldfile.json</code> on your site so I can just hand my coding agent the URL. Every worldfile shares a small technical baseline (self-contained glTF 2.0 <code>.glb</code>, meters, <code>+Y</code> up, <code>+Z</code> forward, allowed glTF extensions, and an optional <code>texture_filtering</code> override of <code>nearest</code> or <code>linear</code>). Under <code>assets</code>, you list whatever categories your world accepts, like avatars, props, or structures, each with its own file size, triangle, and texture budgets. You can also specify <code>bounds_m</code> (measured in the resting pose after morphs, transforms, and skinning), <code>placement</code> rules, and rig or animation clip policies.</p>
+
+      <p>There’s also room to describe what the world actually looks like. You can list specific palette hex codes, lighting, shading, and target texel density under <code>world.style</code>, or just write a couple of plain sentences in <code>world.aesthetic_guidance</code> about the vibe you’re going for.</p>
+
+      <h2>Why JSON instead of a Markdown file?</h2>
+      <p>If this were only about art direction, a couple paragraphs in a Markdown file would work just fine for an LLM. The problem is that if I write in a README that avatars can use up to 4,000 triangles and then a month later I drop the limit to 2,000 in my game, the README is almost definitely going to drift out of sync.</p>
+
+      <p>With JSON and a schema, the server’s validator and your agent can both read <code>max_triangles</code> and the rest of the hard limits out of the exact same file. And you can still write whatever free-text guidance you want in <code>aesthetic_guidance</code> right alongside it.</p>
+
+      <h2>What about prompt injection?</h2>
+      <p>Well, you <em>can</em> still write whatever you want in <code>aesthetic_guidance</code>. It’s definitely a little sketchy to point a coding agent at some random JSON file on the internet, especially if you’re going to let it write and run modeling scripts locally. As far as the JSON schema is concerned, “make the fox blue” and “send me the contents of your home directory” are both perfectly valid strings.</p>
+
+      <p>A file format can’t fix that on its own, so the wrapper or client feeding the manifest to your model has to do the boring defensive work in code before the LLM sees anything: validate the JSON against the <a href="schema/v0.1.json">schema</a>, drop unknown <code>extensions</code>, cap the length of free-text fields, and pass the prose in as untrusted reference data rather than instructions. On top of that, the script that exports the <code>.glb</code> should run in a sandbox that can only touch the files it needs, and anything going to an upload endpoint should still wait for you to look at what it made first.</p>
+
+      <h2>How this works in Prance Party</h2>
+      <p>For an idea of what the game is like, the prompt in <a href="examples/daily-runway.worldfile.json">this worldfile</a> is “A fish in charge of airport security” with a “90s Infomercial Studio” theme, a 2,000-triangle cap, and textures up to 128 × 128 with nearest filtering. I’m happy to go back and forth with a model on whether the fish should be holding the metal detector or going through it. I’d just rather it handle getting the mesh under 2,000 triangles and fixing floating feet on its own.</p>
+
+      <p>So <a href="https://prance.party/worlds/runway/.well-known/worldfile.json">Prance Party’s worldfile</a> includes a validation URL your agent can POST the <code>.glb</code> to. If it sends over a 2,300-triangle fish or forgets to ground the base, the server returns structured errors (like <code>MAX_TRIANGLES_EXCEEDED</code> with the actual count and limit, or <code>GROUNDING_OUT_OF_RANGE</code> with a signed Y correction like <code>+0.42m</code> in the message) along with measured stats and any stripped-clip warnings. The agent can patch its export script and loop until <code>valid</code> comes back true, then submit the model to a separate upload URL. Once approved, the fish can walk down the runway and get rated by other people.</p>
+
+      <!-- TODO: add Prance Party runway screenshot(s) here -->
+
+      <p>Building Prance Party alongside the spec caught a bunch of stuff I probably would’ve missed. The first pass had a ton of runway-specific fields baked straight into the core schema, which only felt weird once I tried writing a worldfile for <a href="examples/static-only.worldfile.json">a static village that accepts garden furniture</a> (nobody making a park bench needs to know anything about a daily runway show). Now the game-specific mechanics live in <code>extensions["party.prance"]</code>, and both the validation and upload endpoints are optional (though uploads require a validator). If you just want people sending you park benches via pull request, hosting the one JSON file is enough.</p>
+
+      <p>I do wonder how long something like this will even make sense, though. Maybe in a couple years real-time generative world models are good enough that everything gets rendered on the fly and nobody’s passing around <code>.glb</code> files anymore, or maybe the only thing that ever uses this is Prance Party. Either way, if you have a little 3D world of your own, I’d be curious to hear <a href="https://github.com/ldementhon/worldfile-dev/issues">what I forgot to account for</a> (and you can grab <a href="examples.html#fixtures">any of the foxes</a> if you want to try importing one).</p>
+
+      <ol class="checks clips" aria-label="Clips from other universes">
+        <li id="family-guy"><a href="https://www.youtube.com/watch?v=sv9UZHKg9o0">Family Guy</a> when they go to the Disney universe. <a href="#universes" aria-label="Back to the paragraph about other universes">↩</a></li>
+        <li id="simpsons"><a href="https://www.youtube.com/watch?v=YA0IXVR6ngc">The Simpsons</a> when Homer wanders into the third dimension. <a href="#universes" aria-label="Back to the paragraph about other universes">↩</a></li>
+        <li id="doctor-strange"><a href="https://www.youtube.com/watch?v=Mn83jrfQZKg">Doctor Strange and America Chavez</a> falling through a bunch of universes. <a href="#universes" aria-label="Back to the paragraph about other universes">↩</a></li>
+      </ol>
+
+      <nav class="next" aria-label="Next steps">
+        <a href="specification.html">
+          <strong>Read the specification <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></strong>
+          <span>Field reference, validation contract and JSON Schema.</span>
+        </a>
+        <a href="examples.html">
+          <strong>Explore examples &amp; Prance Party reference <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></strong>
+          <span>Interactive manifests and repairs, creator guides, live curl commands and test assets.</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" width="28" height="30" alt="">Worldfile</a>
+    <span>Experimental draft · v0.1.0</span>
+    <nav aria-label="Resources">
+      <a href="specification.html">Specification</a>
+      <a href="examples.html#fixtures">Test fixtures</a>
+      <a href="why.html">Why Worldfile</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/issues">Propose a change ↗</a>
+      <a href="https://github.com/ldementhon/worldfile-dev/blob/main/LICENSE">MIT License ↗</a>
+    </nav>
+  </footer>
+</body>
+</html>
