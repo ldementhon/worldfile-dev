@@ -48,10 +48,10 @@ Measure the displayed rest pose after node transforms, morphs and skinning. Appl
 [One character, many worlds](https://worldfile.dev/#showcase) compares the [five styles side by side](https://worldfile.dev/fox-worlds-strip.webp). All five GLBs fit the open plaza sample and include a looping walk. Check other profiles separately.
 
 - [Faceted](https://worldfile.dev/examples/fox.glb) · 1,534 triangles · 64 × 64 · [studio contact sheet](https://worldfile.dev/examples/fox-sheet.webp)
-- [Cel ink](https://worldfile.dev/examples/fox-cel.glb) · 4,478 triangles including the ink contour · 512 × 512 · KHR_materials_unlit
-- [Plastic toy](https://worldfile.dev/examples/fox-toy.glb) · 2,320 triangles · 256 × 256
-- [Action](https://worldfile.dev/examples/fox-heroic.glb) · 5,104 triangles · 512 × 512 color, 256 × 256 metallic-roughness · KHR_mesh_quantization
-- [Voxel](https://worldfile.dev/examples/fox-voxel.glb) · 588 triangles · 64 × 64 · NEAREST
+- [Cel ink](https://worldfile.dev/examples/fox-cel.glb) · 4,806 triangles including the ink contour · 512 × 512 · KHR_materials_unlit
+- [Plastic toy](https://worldfile.dev/examples/fox-toy.glb) · 2,876 triangles · 256 × 256
+- [Action](https://worldfile.dev/examples/fox-heroic.glb) · 5,020 triangles · 512 × 512 color, 256 × 256 metallic-roughness · KHR_mesh_quantization
+- [Voxel](https://worldfile.dev/examples/fox-voxel.glb) · 636 triangles · 64 × 64 · NEAREST
 
 ## Validate, repair and submit
 

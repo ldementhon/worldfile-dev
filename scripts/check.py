@@ -245,10 +245,10 @@ def report(doc, name):
 # transforms. Check that subset directly, including the action fox's packed positions.
 FOXES = {
     "fox": (1534, 64),
-    "fox-cel": (4478, 512),
-    "fox-toy": (2320, 256),
-    "fox-heroic": (5104, 512),
-    "fox-voxel": (588, 64),
+    "fox-cel": (4806, 512),
+    "fox-toy": (2876, 256),
+    "fox-heroic": (5020, 512),
+    "fox-voxel": (636, 64),
 }
 
 

@@ -58,10 +58,10 @@ All five self-contained files fit the [open plaza sample](site/examples/open-pla
 | GLB | Triangles | Textures | In-place walk |
 | --- | ---: | --- | --- |
 | [Faceted](site/examples/fox.glb) | 1,534 | 64 × 64 | 0.8 s |
-| [Cel ink](site/examples/fox-cel.glb) | 4,478 including the ink outline | 512 × 512, unlit | 0.64 s |
-| [Plastic toy](site/examples/fox-toy.glb) | 2,320 | 256 × 256 face print | 0.79 s |
-| [Action](site/examples/fox-heroic.glb) | 5,104 | 512 × 512 color, 256 × 256 metallic-roughness | 0.62 s |
-| [Voxel](site/examples/fox-voxel.glb) | 588 | 64 × 64, nearest sampling | 0.72 s |
+| [Cel ink](site/examples/fox-cel.glb) | 4,806 including the ink outline | 512 × 512, unlit | 0.64 s |
+| [Plastic toy](site/examples/fox-toy.glb) | 2,876 | 256 × 256 face print | 0.79 s |
+| [Action](site/examples/fox-heroic.glb) | 5,020 | 512 × 512 color, 256 × 256 metallic-roughness | 0.74 s |
+| [Voxel](site/examples/fox-voxel.glb) | 636 | 64 × 64, nearest sampling | 0.72 s |
 
 ## Choose a starting point
 
